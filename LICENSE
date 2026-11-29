@@ -3,6 +3,20 @@
  本仓库（github.com/anbeime/skill）采用 CC BY-NC 4.0 许可
 ========================================================================
 
+ENGLISH SUMMARY
+---------------
+This repository is licensed CC BY-NC 4.0 (Attribution-NonCommercial).
+Free use is allowed for learning, research and personal projects, with
+attribution to "anbeime/skill". Commercial use — including paid products,
+client work, internal corporate deployment, commercial AI agents/workflows
+and redistribution — is NOT permitted under this license.
+
+Need commercial use? A separate commercial license is available at
+https://github.com/anbeime/skill-pro (single skill / full library / team).
+
+Third-party skills under skills/ keep their own upstream licenses; see
+THIRD_PARTY_LICENSES.md. Where licenses conflict, the stricter terms apply.
+
 版权声明 / Copyright Notice
 ---------------------------
 Copyright (c) 2026 anbeime (TOPGO 智能体军团).

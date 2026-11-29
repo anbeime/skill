@@ -15,9 +15,6 @@
 [![备份覆盖](https://img.shields.io/badge/备份覆盖-100%25-success?style=flat-square)](https://github.com/anbeime/skill)
 [![自动更新](https://img.shields.io/badge/更新-每24小时-orange?style=flat-square)](https://github.com/anbeime/skill)
 
-> 🎁 **知易多模型知识管家 · 免费试用预约** — 20+ 模型自由切换、技能市场、四色卡片知识库，留邮箱锁定免费试用名额，每周再收一份知易AI周刊。
-> [👉 立即预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc) · [⭐ 知易开源版](https://github.com/anbeime/antinet)
-
 ## 📊 统计数据
 
 <!-- AUTO-SYNC-STATS-START -->
@@ -232,17 +229,14 @@ cat data/local_skills.json
 ls docs/
 ```
 
-## 💾 技能备份
+## 💾 仓库结构
 
-### 备份位置
-- **主目录**: `D:\tool\skills\`
-- **压缩备份**: `D:\tool\skills\skill压缩文件\`（75个压缩包）
-- **备份覆盖率**: 100%
+- **`skills/`** — 精选技能目录（贡献者在此工作）
+- **`data/`** — 自动生成的技能索引与检索数据
+- **`public/`** — 静态站点（部署于 skill.miyucaicai.cn）
+- **`projects/`** — 示例集成与合作项目
 
-### 备份说明
-- 所有本地技能均有对应压缩包
-- 系统内置技能（pptx、xlsx、pdf、docx、find-skill、skill-creator）无需压缩包
-- 包含backup标记的文件为历史版本备份
+> 历史说明：旧文档曾引用作者本机的 `D:\tool\skills\`，该路径不属于本仓库，请统一使用 `skills/`。
 
 ## 📖 文档
 
@@ -253,6 +247,7 @@ ls docs/
 - [Agent Skills 规范文档](docs/specification.md) - 技能文件格式规范
 - [技能创作最佳实践](docs/best-practices.md) - 如何写出高质量技能
 - [快速入门](docs/quickstart.md) - 30秒创建一个技能
+- [贡献指南](CONTRIBUTING.md) · [英文贡献指南](CONTRIBUTING_EN.md) · [安全策略](SECURITY.md) · [行为准则](CODE_OF_CONDUCT.md) · [更新日志](CHANGELOG.md)
 
 ## 🛠️ 技能验证工具
 
@@ -14421,11 +14416,28 @@ Common CLI flows:
 
 ---
 
+## 🧠 装了技能，然后呢？让 Agent 记住它干过的活
+
+技能是**无状态**的：装上、跑一次、下次从零开始。如果你希望每一次执行都沉淀成可审计的记忆（蓝卡事实 / 绿卡决策 / 黄卡风险 / 红卡行动），看看 **知易 Antinet** —— 本地优先的 Agent 工作区，把技能变成可持续、可溯源的执行层。
+
+- **免费自托管**：MIT 社区版，数据留在自己机器上
+- **托管版 $9/席起**：不做 token 转售，支持 BYOK（自带密钥）
+- **企业私有化部署**：内网 / 离线环境可落地
+
+→ [开源仓库](https://github.com/anbeime/antinet) · [免费试用预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)
+
+---
+
+## 👤 主理人
+
+由 **TOP（anbeime）** 创建并维护 —— 知易 Antinet 作者，16 项 AI 大赛奖项，本仓库近 1 万 star，Intel x86 / Mac Mini / 高通 ARM 三端端侧推理已跑通。[英文履历](FOUNDER.md)
+
+---
+
 ## 💬 联系我们 & 社群
 
 有任何问题、建议或合作需求，欢迎通过以下方式联系：
 
-- 🧠 **知易多模型知识管家**：[👉 免费试用预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)
 - 🐙 **GitHub Issues**：[提交Issue](https://github.com/anbeime/skill/issues)
 - 💬 **微信交流群**：扫码加入（备注「技能」）
 - 📮 **公众号**：关注「TOPGO智能AI123」，每日AI工具与Agent实战干货

@@ -201,17 +201,15 @@ cat data/local_skills.json
 ls docs/
 ```
 
-## 💾 Skill Backups
+## 💾 Repository layout
 
-### Backup locations
-- **Main directory**: `D:\tool\skills\`
-- **Archive backups**: `D:\tool\skills\skill压缩文件\` (75 archive packages)
-- **Backup coverage**: 100%
+- **`skills/`** — curated skills (the directory contributors work in)
+- **`data/`** — generated skill index and search data
+- **`public/`** — static site (deployed to skill.miyucaicai.cn)
+- **`projects/`** — example integrations and partner projects
 
-### Notes
-- Every local skill has a corresponding archive package.
-- System-builtin skills (pptx, xlsx, pdf, docx, find-skill, skill-creator) do not need an archive.
-- Files tagged with `backup` are historical version backups.
+> Historical note: older docs referenced `D:\tool\skills\` on the original
+> author's machine. That path is not part of this repository — use `skills/`.
 
 ## 📖 Documentation
 
@@ -222,6 +220,7 @@ ls docs/
 - [Agent Skills Specification](docs/specification.md) — Skill file format spec
 - [Best Practices](docs/best-practices.md) — How to write high-quality skills
 - [Quickstart](docs/quickstart.md) — Create a skill in 30 seconds
+- [Contributing (EN)](CONTRIBUTING_EN.md) · [Security policy](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md)
 
 ## 🛠️ Skill Validator
 
@@ -14365,3 +14364,23 @@ Common CLI flows:
 - Manage local installs: `clawhub install @openclaw/demo`, `clawhub pin <skill>`, `clawhub unpin <skill>`, `clawhub uninstall <skill>`, `clawhub list`, `clawhub update --all`
 - Inspect without installing: `clawhub inspect @op
 <!-- clawhub-sync-end -->
+
+---
+
+### 🧠 Want your agents to remember what they've learned?
+
+Skills are stateless — install, run, forget. Every session starts from zero. If you want each execution to persist as auditable memory (blue facts / green decisions / yellow risks / red actions), take a look at **Antinet Zhiyi** — a local-first agent workspace that turns skills into a persistent, traceable execution layer.
+
+- **Self-host free** — MIT community edition; your data never leaves your machine
+- **Hosted from $9/seat** — no token resale, BYOK (bring your own keys)
+- **Enterprise private deployment** — on-prem / air-gapped available
+
+→ [Antinet repo](https://github.com/anbeime/antinet) · [Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)
+
+---
+
+## 👤 Maintainer
+
+Built and maintained by **TOP (anbeime)** — creator of Antinet Zhiyi, 16 AI
+competition awards, ~10k stars on this repo, on-device inference verified on
+Intel x86 / Mac Mini / Qualcomm ARM. [Full profile](FOUNDER.md).
