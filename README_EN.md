@@ -17,8 +17,9 @@ The most comprehensive and frequently updated AI Agent skill library, featuring 
 [![Backup Coverage](https://img.shields.io/badge/Backup%20Coverage-100%25-success?style=flat-square)](https://github.com/anbeime/skill)
 [![Auto Update](https://img.shields.io/badge/Update-Every%2024h-orange?style=flat-square)](https://github.com/anbeime/skill)
 
-> 🧠 **Installed a stack of skills — but every run starts from zero?** [Antinet Zhiyi](https://github.com/anbeime/antinet) turns each execution into auditable memory (blue facts / green decisions / yellow risks / red actions), so your skills learn instead of forgetting. Self-host free · Hosted plans · Enterprise private deployment.
-> [👉 Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc) · [⭐ GitHub](https://github.com/anbeime/antinet)
+> 🧠 **Installed a stack of skills — but every run starts from zero?** [Antinet Zhiyi](https://github.com/anbeime/antinet) is a local-first agent workspace: eight agent roles break a goal into tasks and run the whole chain, while four-color cards (blue facts / green decisions / yellow risks / red actions) turn every execution into auditable, traceable memory. Skills stop being one-off tools and become an execution layer that learns your work.
+> Self-host free (community edition) · hosted plans available · enterprise private deployment.
+> [👉 Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc) · [⭐ GitHub](https://github.com/anbeime/antinet) · [📖 Founder profile](FOUNDER.md)
 
 ## 📊 Statistics
 
