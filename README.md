@@ -15,6 +15,9 @@
 [![备份覆盖](https://img.shields.io/badge/备份覆盖-100%25-success?style=flat-square)](https://github.com/anbeime/skill)
 [![自动更新](https://img.shields.io/badge/更新-每24小时-orange?style=flat-square)](https://github.com/anbeime/skill)
 
+> 🧠 **技能装了一堆，却每次都从零开始？** [知易 Antinet](https://github.com/anbeime/antinet) 把每次执行沉淀成可审计记忆（蓝事实 / 绿决策 / 黄风险 / 红行动），让技能越跑越懂你。免费自托管 · 托管版可选 · 企业私有化
+> [👉 免费试用预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc) · [⭐ GitHub](https://github.com/anbeime/antinet)
+
 ## 📊 统计数据
 
 <!-- AUTO-SYNC-STATS-START -->
