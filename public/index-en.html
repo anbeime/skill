@@ -1,347 +1,826 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🎯 AI Skills & Workflows Store</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-        
-        .lang-switch {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-        }
-        
-        .lang-switch a {
-            background: rgba(255, 255, 255, 0.9);
-            color: #667eea;
-            padding: 10px 20px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-        
-        .lang-switch a:hover {
-            background: white;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-        
-        .hero {
-            text-align: center;
-            padding: 60px 20px;
-            color: white;
-        }
-        
-        .hero h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-        
-        .hero p {
-            font-size: 20px;
-            opacity: 0.9;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        
-        .cards-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
-            gap: 30px;
-            margin-top: -80px;
-        }
-        
-        .card {
-            background: white;
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 80px rgba(0,0,0,0.2);
-        }
-        
-        .card-icon {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-        
-        .card h2 {
-            font-size: 32px;
-            margin-bottom: 15px;
-            color: #333;
-        }
-        
-        .card p {
-            color: #666;
-            margin-bottom: 25px;
-            font-size: 16px;
-        }
-        
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 15px;
-            margin: 25px 0;
-        }
-        
-        .stat-item {
-            text-align: center;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 10px;
-        }
-        
-        .stat-number {
-            font-size: 28px;
-            font-weight: bold;
-            color: #667eea;
-            display: block;
-        }
-        
-        .stat-label {
-            font-size: 14px;
-            color: #666;
-            margin-top: 5px;
-        }
-        
-        .features {
-            list-style: none;
-            margin: 20px 0;
-        }
-        
-        .features li {
-            padding: 10px 0;
-            padding-left: 30px;
-            position: relative;
-            color: #555;
-        }
-        
-        .features li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #667eea;
-            font-weight: bold;
-            font-size: 18px;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 15px 40px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
-        }
-        
-        .footer {
-            text-align: center;
-            padding: 40px 20px;
-            color: white;
-            margin-top: 60px;
-        }
-        
-        .footer-stats {
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-        
-        .footer-stat {
-            text-align: center;
-        }
-        
-        .footer-stat-number {
-            font-size: 36px;
-            font-weight: bold;
-            display: block;
-        }
-        
-        .footer-stat-label {
-            font-size: 14px;
-            opacity: 0.8;
-            margin-top: 5px;
-        }
-        
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 32px;
-            }
-            
-            .cards-container {
-                grid-template-columns: 1fr;
-                margin-top: -40px;
-            }
-            
-            .card {
-                padding: 30px 20px;
-            }
-            
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPGO Skill Store — AI Agent Skills & Workflows</title>
+<meta name="description" content="A local-first AI Agent skill store: 89 local skills, 268 official index entries and GitHub trending skills sorted by stars. Search once, run anywhere. Antinet ZhiYi adds auditable four-color memory.">
+<meta name="keywords" content="AI skills, Agent Skills, skill store, Antinet, ZhiYi, local-first, BYOK, four-color memory, TOPGO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08080e;
+  --bg-2: #0e0e1a;
+  --surface: rgba(255,255,255,0.04);
+  --surface-hover: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border-bright: rgba(255,255,255,0.15);
+  --text: #f0f0f5;
+  --text-2: #a0a0b8;
+  --text-3: #6a6a85;
+  --accent: #7c6ef0;
+  --accent-2: #a78bfa;
+  --pink: #f472b6;
+  --cyan: #22d3ee;
+  --emerald: #34d399;
+  --amber: #fbbf24;
+  --orange: #fb923c;
+  --radius: 20px;
+  --radius-lg: 28px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Background effects ===== */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,110,240,0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(244,114,182,0.08), transparent),
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+.bg-glow {
+  position: fixed; z-index: 0; pointer-events: none;
+  width: 600px; height: 600px; border-radius: 50%;
+  filter: blur(120px); opacity: 0.3;
+}
+.bg-glow-1 { top: -200px; left: -100px; background: #7c6ef0; }
+.bg-glow-2 { bottom: -200px; right: -100px; background: #f472b6; }
+
+.container { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== Nav ===== */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(8,8,14,0.7);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em;
+  display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text);
+}
+.nav-logo .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  box-shadow: 0 0 12px rgba(124,110,240,0.6);
+}
+.nav-links { display: flex; gap: 6px; align-items: center; }
+.nav-links a {
+  color: var(--text-2); text-decoration: none; font-size: 0.88rem; font-weight: 500;
+  padding: 7px 14px; border-radius: 10px; transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--accent), #9333ea) !important;
+  color: white !important; font-weight: 600 !important;
+}
+.nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(124,110,240,0.4); }
+
+/* ===== Hero ===== */
+.hero {
+  padding: 34px 0 24px; text-align: center; position: relative;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 100px; font-size: 0.82rem; font-weight: 500;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text-2); margin-bottom: 28px;
+}
+.hero-badge .pulse {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(52,211,153,0.4); }
+  50% { opacity:0.8; box-shadow:0 0 0 6px rgba(52,211,153,0); }
+}
+.hero h1 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem); font-weight: 800;
+  letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 10px;
+}
+.gradient-text {
+  background: linear-gradient(135deg, #fff 0%, #c4b5fd 40%, #f472b6 70%, #fbbf24 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero .hero-lead {
+  font-size: 0.98rem; color: var(--text-2); max-width: 640px;
+  margin: 0 auto 18px; line-height: 1.6;
+}
+/* 首屏搜索：来找技能的人第一眼就要能搜 */
+.hero-search {
+  display: flex; gap: 10px; max-width: 640px; margin: 0 auto 14px;
+}
+.hero-search input {
+  flex: 1; min-width: 0; padding: 13px 18px; border-radius: 14px;
+  border: 1px solid var(--border-bright); background: rgba(255,255,255,0.06);
+  color: var(--text); font-size: 0.98rem; font-family: inherit;
+}
+.hero-search input::placeholder { color: var(--text-3); }
+.hero-search input:focus { outline: none; border-color: var(--accent-2); background: rgba(255,255,255,0.09); }
+.hero-search button {
+  padding: 13px 24px; border: 0; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), #9333ea);
+  color: #fff; font-weight: 700; font-size: 0.98rem; font-family: inherit;
+  white-space: nowrap;
+}
+.hero-quick { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.hero-quick a {
+  font-size: 0.78rem; color: var(--text-2); text-decoration: none;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 100px; padding: 5px 12px;
+}
+.hero-quick a:hover { color: var(--text); border-color: var(--border-bright); }
+.hero .hero-actions .btn { padding: 10px 18px; font-size: 0.88rem; }
+/* Hero 价值主张（替代原数字统计条） */
+.hero-points {
+  display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;
+  margin: 0 auto 30px;
+}
+.hero-point {
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 12px 18px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  transition: all 0.25s;
+}
+.hero-point:hover { border-color: var(--border-bright); background: var(--surface-hover); transform: translateY(-2px); }
+.hero-point .hp-icon {
+  font-size: 1.25rem; line-height: 1; flex-shrink: 0;
+}
+.hero-point .hp-text b { display: block; font-size: 0.9rem; font-weight: 700; color: var(--text); }
+.hero-point .hp-text small { display: block; font-size: 0.75rem; color: var(--text-3); margin-top: 2px; }
+.hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 600px) {
+  .hero-points { flex-direction: column; align-items: stretch; max-width: 320px; }
+  .hero-point { padding: 10px 14px; }
+}
+
+/* ===== Bento Grid ===== */
+.bento {
+  display: grid; grid-template-columns: repeat(12, 1fr);
+  gap: 16px; margin-bottom: 60px;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 32px;
+  position: relative; overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.card:hover {
+  border-color: var(--border-bright);
+  background: var(--surface-hover);
+  transform: translateY(-3px);
+}
+.card::before {
+  content: ''; position: absolute; inset: 0; border-radius: var(--radius-lg);
+  padding: 1px; background: linear-gradient(135deg, transparent, transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; transition: background 0.35s;
+}
+.card:hover::before {
+  background: linear-gradient(135deg, rgba(124,110,240,0.3), transparent 50%, rgba(244,114,182,0.2));
+}
+.card-icon { font-size: 2rem; margin-bottom: 16px; display: block; }
+.card h3 {
+  font-size: 1.35rem; font-weight: 700; margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.card p { color: var(--text-2); font-size: 0.92rem; line-height: 1.7; margin-bottom: 18px; }
+
+
+/* Featured 知易动态示意图 */
+.zy-demo { width:100%; height:170px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background:#0f1226; margin:6px 0 18px; }
+.zy-demo svg { width:100%; height:100%; display:block; }
+.zy-card { animation: zyFloat 3.2s ease-in-out infinite; }
+.zy-card:nth-child(2){ animation-delay:.25s; }
+.zy-card:nth-child(3){ animation-delay:.5s; }
+.zy-card:nth-child(4){ animation-delay:.75s; }
+.zy-flow { stroke-dasharray:5 4; animation: zyFlow 1.2s linear infinite; }
+.zy-hub { animation: zyPulse 2s ease-in-out infinite; transform-origin:center; }
+@keyframes zyFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+@keyframes zyFlow { to{stroke-dashoffset:-18;} }
+@keyframes zyPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.06);} }
+@media (prefers-reduced-motion: reduce){ .zy-card,.zy-flow,.zy-hub{animation:none;} }
+
+/* Featured card - 知易 */
+.card-featured {
+  grid-column: span 7;
+  background: linear-gradient(135deg, rgba(124,110,240,0.12) 0%, rgba(244,114,182,0.06) 100%);
+  border-color: rgba(124,110,240,0.2);
+}
+.card-featured:hover { border-color: rgba(124,110,240,0.4); }
+.card-featured .card-badge {
+  position: absolute; top: 24px; right: 24px;
+  background: linear-gradient(135deg, var(--accent), var(--pink));
+  color: white; font-size: 0.72rem; font-weight: 700;
+  padding: 4px 12px; border-radius: 100px; letter-spacing: 0.02em;
+}
+.featured-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0;
+}
+.featured-stat {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px 12px; text-align: center;
+}
+.featured-stat .v {
+  font-size: 1.4rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-2), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.featured-stat .l { font-size: 0.75rem; color: var(--text-3); margin-top: 4px; }
+.featured-features { list-style: none; margin: 16px 0 24px; }
+.featured-features li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 0.9rem; color: var(--text-2); padding: 5px 0;
+}
+.featured-features li::before {
+  content: '→'; color: var(--accent-2); font-weight: 700; flex-shrink: 0;
+}
+
+/* StarClaw card */
+.card-starclaw { grid-column: span 5; }
+.team-mini {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0;
+}
+.team-mini-item {
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px; font-size: 0.78rem;
+}
+.team-mini-item b { display: block; color: var(--accent-2); font-size: 0.72rem; margin-bottom: 2px; }
+
+/* 四色卡片 */
+.card-cards { grid-column: span 4; }
+.color-row { display: flex; gap: 8px; margin: 16px 0; }
+.color-dot {
+  flex: 1; aspect-ratio: 1; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 600; color: white;
+}
+.color-dot.red { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.color-dot.yellow { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.color-dot.blue { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.color-dot.green { background: linear-gradient(135deg, #22c55e, #16a34a); }
+
+/* Skills + N8N */
+.card-skills { grid-column: span 7; }
+.card-n8n { grid-column: span 5; }
+
+.skill-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+.skill-tag {
+  font-size: 0.76rem; padding: 4px 11px; border-radius: 8px;
+  background: rgba(124,110,240,0.1); color: var(--accent-2);
+  border: 1px solid rgba(124,110,240,0.15);
+}
+
+/* ===== 首页本地技能精选 ===== */
+.local-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px;
+}
+.local-card {
+  position: relative; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; transition: all 0.25s;
+}
+.local-card:hover { border-color: var(--border-bright); transform: translateY(-3px); background: var(--surface-hover); }
+.local-card .lc-demo { width: 100%; aspect-ratio: 2 / 1; background: #0f1226; overflow: hidden; }
+.local-card .lc-demo svg { width: 100%; height: 100%; display: block; }
+.local-card .lc-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.local-card .lc-top { display: flex; align-items: center; gap: 8px; }
+.local-card .lc-name { font-size: 0.98rem; font-weight: 700; letter-spacing: -0.01em; flex: 1;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.local-card .lc-badge {
+  font-size: 0.66rem; font-weight: 700; padding: 2px 8px; border-radius: 100px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--accent), var(--pink)); color: #fff;
+}
+.local-card .lc-badge.plain { background: rgba(124,110,240,0.15); color: var(--accent-2); border: 1px solid rgba(124,110,240,0.25); }
+.local-card .lc-desc { font-size: 0.82rem; color: var(--text-2); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.local-card .lc-cat { font-size: 0.72rem; color: var(--text-3); margin-top: auto; }
+.local-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.promo-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  flex-wrap: wrap; margin: 0 0 22px; padding: 16px 22px;
+  background: linear-gradient(100deg, rgba(124,110,240,0.14), rgba(236,72,153,0.10));
+  border: 1px solid rgba(124,110,240,0.28); border-radius: 14px;
+}
+.promo-banner .pb-text { display: flex; flex-direction: column; gap: 4px; }
+.promo-banner .pb-title { font-size: 1rem; font-weight: 800; color: var(--text-1); }
+.promo-banner .pb-sub { font-size: 0.82rem; color: var(--text-2); }
+.promo-banner .btn { white-space: nowrap; }
+@media (max-width: 560px) { .local-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .local-card .lc-desc { display: none; } .promo-banner { padding: 14px 16px; } }
+
+/* 本地技能示意图动效（与 skills 页一致） */
+@keyframes dmSlide { 0%,100%{opacity:.35;} 50%{opacity:1;} }
+@keyframes dmFloat { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);} }
+@keyframes dmDraw { to{stroke-dashoffset:0;} }
+@keyframes dmPulse { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.12);opacity:.85;} }
+@keyframes dmSpin { to{transform:rotate(360deg);} }
+@keyframes dmProg { 0%{width:0;} 100%{width:120px;} }
+@keyframes dmSheen { 0%{transform:translateX(-60px);opacity:0;} 50%{opacity:.5;} 100%{transform:translateX(60px);opacity:0;} }
+.dm-slide { animation: dmSlide 3s ease-in-out infinite; }
+.dm-float { animation: dmFloat 3.4s ease-in-out infinite; }
+.dm-draw { stroke-dasharray: 120; stroke-dashoffset: 120; animation: dmDraw 2.2s ease forwards infinite alternate; }
+.dm-pulse { animation: dmPulse 2.4s ease-in-out infinite; transform-origin: center; }
+.dm-spin { animation: dmSpin 14s linear infinite; }
+.dm-prog { animation: dmProg 2.6s ease-in-out infinite alternate; }
+.dm-sheen { animation: dmSheen 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .dm-slide,.dm-float,.dm-draw,.dm-pulse,.dm-spin,.dm-prog,.dm-sheen { animation: none; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+  text-decoration: none; transition: all 0.25s; cursor: pointer; border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #9333ea);
+  color: white; box-shadow: 0 4px 20px rgba(124,110,240,0.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(124,110,240,0.5); }
+.btn-ghost {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--surface-hover); border-color: var(--border-bright); }
+.btn-pink {
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  color: white; box-shadow: 0 4px 20px rgba(244,63,94,0.25);
+}
+.btn-pink:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(244,63,94,0.4); }
+.btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+/* ===== Section title ===== */
+.section-head {
+  display: flex; align-items: center; gap: 14px;
+  margin: 60px 0 24px;
+}
+.section-head h2 {
+  font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em;
+}
+.section-head .line { flex: 1; height: 1px; background: var(--border); }
+.section-head .count {
+  font-size: 0.82rem; color: var(--text-3); font-weight: 500;
+  padding: 4px 12px; background: var(--surface); border-radius: 100px;
+  border: 1px solid var(--border);
+}
+
+/* ===== Ecosystem ===== */
+.eco-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 60px;
+}
+.eco-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 24px; transition: all 0.3s;
+}
+.eco-card:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+.eco-card h4 {
+  font-size: 0.95rem; font-weight: 700; margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.eco-links { display: flex; flex-direction: column; gap: 6px; }
+.eco-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 10px; text-decoration: none;
+  color: var(--text-2); font-size: 0.86rem; transition: all 0.2s;
+}
+.eco-link:hover { background: rgba(124,110,240,0.08); color: var(--text); }
+.eco-link .status {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+  box-shadow: 0 0 8px rgba(52,211,153,0.4); flex-shrink: 0;
+}
+.eco-link .arrow { margin-left: auto; opacity: 0; transition: all 0.2s; font-size: 0.8rem; }
+.eco-link:hover .arrow { opacity: 1; transform: translateX(2px); color: var(--accent-2); }
+
+/* ===== Contact ===== */
+.contact-section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 48px; text-align: center; margin-bottom: 60px;
+  position: relative; overflow: hidden;
+}
+.contact-section::before {
+  content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+  width: 400px; height: 200px;
+  background: radial-gradient(ellipse, rgba(124,110,240,0.15), transparent);
+  pointer-events: none;
+}
+.contact-section h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+.contact-section p { color: var(--text-2); margin-bottom: 28px; }
+.contact-badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+.contact-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: 12px; font-weight: 600;
+  text-decoration: none; font-size: 0.88rem; transition: all 0.25s;
+}
+.contact-badge:hover { transform: translateY(-2px); }
+.cb-blue { background: rgba(124,110,240,0.15); color: var(--accent-2); border: 1px solid rgba(124,110,240,0.2); }
+.cb-green { background: rgba(52,211,153,0.12); color: var(--emerald); border: 1px solid rgba(52,211,153,0.2); }
+.cb-orange { background: rgba(251,146,60,0.12); color: var(--orange); border: 1px solid rgba(251,146,60,0.2); }
+.cb-pink { background: rgba(244,114,182,0.12); color: var(--pink); border: 1px solid rgba(244,114,182,0.2); }
+.qr-box {
+  display: inline-block; padding: 14px; background: white;
+  border-radius: 16px; margin-top: 4px;
+}
+.qr-box img { width: 160px; height: 160px; border-radius: 8px; display: block; }
+.qr-box p { color: #666; margin: 8px 0 0; font-size: 0.82rem; font-weight: 500; }
+
+/* ===== Footer ===== */
+footer {
+  border-top: 1px solid var(--border); padding: 32px 0; text-align: center;
+}
+footer p { color: var(--text-3); font-size: 0.84rem; }
+footer a { color: var(--text-2); text-decoration: none; }
+footer a:hover { color: var(--accent-2); }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .card-featured, .card-starclaw, .card-cards, .card-skills, .card-n8n { grid-column: span 12; }
+  .eco-grid { grid-template-columns: 1fr; }
+  .featured-grid { grid-template-columns: repeat(2, 1fr); }
+  .nav-links a:not(.nav-cta) { display: none; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 48px 0 40px; }
+  .card { padding: 24px; }
+  .team-mini { grid-template-columns: 1fr; }
+  .contact-section { padding: 32px 20px; }
+}
+</style>
 </head>
 <body>
-    <div class="lang-switch">
-        <a href="index.html">中文</a>
+
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-inner">
+    <a href="/" class="nav-logo"><span class="dot"></span> TOPGO Skill</a>
+    <div class="nav-links">
+      <a href="skills-en.html">Browse Skills</a>
+      <a href="skills-en.html#sectionLocal">Local Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="#ecosystem">Network</a>
+      <a href="index.html">中文</a>
+      <a href="https://github.com/anbeime/skill" target="_blank">GitHub</a>
+      <a href="https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc" target="_blank" class="nav-cta">Try ZhiYi →</a>
     </div>
-    
-    <div class="hero">
-        <h1>🎯 AI Skills & Workflows Store</h1>
-        <p>One-Stop AI Agent Skills and N8N Workflows Resource Center</p>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1><span class="gradient-text">AI Skill Store</span> · Local-first, ready to run</h1>
+    <p class="hero-lead">89 local skills + 268 official index entries + GitHub trending, sorted by stars. Type a keyword and go.</p>
+    <form class="hero-search" action="skills-en.html" method="get">
+      <input type="search" name="q" placeholder="🔍 Search skills: subtitle, PPT, video, security…" autocomplete="off" aria-label="Search skills">
+      <button type="submit">Search</button>
+    </form>
+    <div class="hero-quick">
+      <a href="skills-en.html?q=subtitle">Subtitle</a>
+      <a href="skills-en.html?q=video">Video</a>
+      <a href="skills-en.html?q=security">Security</a>
+      <a href="skills-en.html?q=agent">Agent</a>
+      <a href="skills-en.html#sectionTrending">🔥 GitHub Trending</a>
     </div>
-    
-    <div class="container">
-        <div class="cards-container">
-            <!-- AI Agent Skills Card -->
-            <div class="card">
-                <div class="card-icon">🎨</div>
-                <h2>AI Agent Skills</h2>
-                <p>Curated collection of AI Agent skill packages covering document processing, content creation, programming, machine learning, and more</p>
-                
-                <div class="stats">
-                    <div class="stat-item">
-                        <span class="stat-number" id="enSearchCount">—</span>
-                        <span class="stat-label">Search Index</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" id="enTrendingCount">—</span>
-                        <span class="stat-label">GitHub Trending</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number" id="enLocalCount">—</span>
-                        <span class="stat-label">Local Skills</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">Daily</span>
-                        <span class="stat-label">Auto Sync</span>
-                    </div>
-                </div>
-                
-                <ul class="features">
-                    <li>officially-indexed skills (auto-synced from GitHub daily)</li>
-                    <li>Skill index auto-synced from upstream sources and live GitHub trending</li>
-                    <li>Real-time search and category filtering</li>
-                    <li>Auto-sync latest data from GitHub</li>
-                    <li>Detailed skill descriptions and guides</li>
-                    <li>Complete backup packages (100% coverage)</li>
-                </ul>
-                
-                <a href="skills-en.html" class="btn">Browse AI Skills →</a>
-            </div>
-            
-            <!-- N8N Workflows Card -->
-            <div class="card">
-                <div class="card-icon">⚡</div>
-                <h2>N8N Workflows</h2>
-                <p>2000+ carefully curated N8N workflow templates with 365 service integrations covering all automation scenarios</p>
-                
-                <div class="stats">
-                    <div class="stat-item">
-                        <span class="stat-number">2053</span>
-                        <span class="stat-label">Workflows</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">365</span>
-                        <span class="stat-label">Integrations</span>
-                    </div>
-                </div>
-                
-                <ul class="features">
-                    <li>Filter by trigger type and complexity</li>
-                    <li>Visual flowchart display</li>
-                    <li>One-click JSON download for N8N import</li>
-                    <li>Detailed usage and configuration guides</li>
-                    <li>Continuously updated and maintained</li>
-                </ul>
-                
-                <a href="https://e3eb070d.n8n-workflows-bxc.pages.dev/" class="btn" target="_blank">Browse N8N Workflows →</a>
-            </div>
-        </div>
+    <div class="hero-actions">
+      <a href="skills-en.html#sectionLocal" class="btn btn-primary">💾 Browse all skills →</a>
+      <a href="https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc" target="_blank" class="btn btn-ghost">🎁 Book a free trial</a>
     </div>
-    
-    <div class="footer">
-        <h3>📊 Resource Statistics</h3>
-        <div class="footer-stats">
-            <div class="footer-stat">
-                <span class="footer-stat-number">418</span>
-                <span class="footer-stat-label">AI Skills</span>
-            </div>
-            <div class="footer-stat">
-                <span class="footer-stat-number">2053</span>
-                <span class="footer-stat-label">N8N Workflows</span>
-            </div>
-            <div class="footer-stat">
-                <span class="footer-stat-number">365</span>
-                <span class="footer-stat-label">Integrations</span>
-            </div>
-        </div>
-        <p style="margin-top: 30px; opacity: 0.8;">
-            &copy; 2026 AI Skills & Workflows Store | 
-            <a href="https://github.com/anbeime/skill" target="_blank" style="color: white; text-decoration: underline;">GitHub</a>
-        </p>
-        <p style="margin-top: 10px; opacity: 0.7; font-size: 14px;">
-            Last Updated: 2026-02-11
-        </p>
+  </div>
+</section>
+
+<!-- 转化条：紧跟首屏，痛点先行 -->
+<div class="container">
+  <div class="promo-banner">
+    <div class="pb-text">
+      <span class="pb-title">🧠 Installed a stack of skills — but every run starts from zero?</span>
+      <span class="pb-sub">Antinet ZhiYi turns every execution into auditable memory (blue facts / green decisions / yellow risks / red actions), so next time it already knows. Self-hosted; data stays on your machine, BYOK supported.</span>
     </div>
+    <a href="https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc" target="_blank" class="btn btn-primary">Book a free trial →</a>
+  </div>
+
+  <!-- Local Skills Showcase -->
+  <div class="section-head" id="local-skills">
+    <h2>💾 Featured Local Skills</h2>
+    <div class="line"></div>
+    <span class="count" id="localSkillCount">Loading…</span>
+  </div>
+  <div class="local-grid" id="localGrid">
+    <div class="local-card"><div class="lc-body"><div class="lc-desc">Loading…</div></div></div>
+  </div>
+  <div class="local-cta">
+    <a href="skills-en.html#sectionLocal" class="btn btn-primary">Browse all local skills →</a>
+    <a href="skills-en.html" class="btn btn-ghost">Skill store</a>
+  </div>
+</div>
+
+<!-- Bento: Products -->
+<div class="container">
+  <div class="section-head">
+    <h2>🚀 Core Products</h2>
+    <div class="line"></div>
+  </div>
+
+  <div class="bento">
+    <!-- 知易 - Featured -->
+    <div class="card card-featured">
+      <span class="card-badge">🧠 Agent Base</span>
+      <span class="card-icon">🧠</span>
+      <h3>Antinet ZhiYi</h3>
+
+      <div class="zy-demo" aria-label="Animated diagram of four-color memory cards and multi-agent pipeline">
+        <svg viewBox="0 0 640 170" preserveAspectRatio="xMidYMid meet">
+          <rect width="640" height="170" fill="#0f1226"/>
+          <text x="14" y="20" fill="#6a7a9a" font-size="10" font-family="monospace">ZhiYi · 8 agent roles / data stays local</text>
+          <!-- 输入源 -->
+          <g class="zy-hub"><rect x="14" y="70" width="72" height="42" rx="8" fill="#1b2a4a" stroke="#7fd1ff" stroke-width="1.5"/><text x="50" y="88" fill="#bfe3ff" font-size="11" text-anchor="middle" font-family="sans-serif">📄 Input</text><text x="50" y="103" fill="#7fd1ff" font-size="9" text-anchor="middle" font-family="sans-serif">Local doc / URL</text></g>
+          <!-- 安全闸门 -->
+          <g><rect x="104" y="70" width="76" height="42" rx="8" fill="#152238" stroke="#06d6a0" stroke-width="1.5"/><text x="142" y="88" fill="#8affd1" font-size="11" text-anchor="middle" font-family="sans-serif">🛡️ Security</text><text x="142" y="103" fill="#06d6a0" font-size="9" text-anchor="middle" font-family="sans-serif">Security scan</text></g>
+          <!-- 连接线 -->
+          <g class="zy-flow" stroke="#4a6" stroke-width="2" fill="none"><line x1="86" y1="91" x2="104" y2="91"/><line x1="180" y1="91" x2="212" y2="91"/></g>
+          <!-- 四色卡片 -->
+          <g class="zy-card"><rect x="212" y="40" width="104" height="34" rx="7" fill="#1b4f72"/><text x="264" y="62" fill="#7fd1ff" font-size="11" text-anchor="middle" font-family="sans-serif">🔵 Fact</text></g>
+          <g class="zy-card"><rect x="212" y="80" width="104" height="34" rx="7" fill="#145a32"/><text x="264" y="102" fill="#7ff0a8" font-size="11" text-anchor="middle" font-family="sans-serif">🟢 Decision</text></g>
+          <g class="zy-card"><rect x="212" y="120" width="104" height="34" rx="7" fill="#7d6608"/><text x="264" y="142" fill="#ffe580" font-size="11" text-anchor="middle" font-family="sans-serif">🟡 Risk</text></g>
+          <g class="zy-card"><rect x="328" y="80" width="104" height="34" rx="7" fill="#78281f"/><text x="380" y="102" fill="#ff9a8f" font-size="11" text-anchor="middle" font-family="sans-serif">🔴 Action</text></g>
+          <!-- 汇聚到Memory -->
+          <g class="zy-flow" stroke="#a07cff" stroke-width="1.6" fill="none"><line x1="316" y1="57" x2="470" y2="91"/><line x1="316" y1="97" x2="470" y2="91"/><line x1="316" y1="137" x2="470" y2="91"/><line x1="432" y1="97" x2="470" y2="91"/></g>
+          <g class="zy-hub"><circle cx="510" cy="91" r="34" fill="#3a2d6b" stroke="#a07cff" stroke-width="2"/><text x="510" y="88" fill="#d9c9ff" font-size="11" text-anchor="middle" font-family="sans-serif">Memory</text><text x="510" y="103" fill="#a07cff" font-size="9" text-anchor="middle" font-family="sans-serif">Traceable</text></g>
+          <!-- 输出 -->
+          <g><rect x="566" y="70" width="62" height="42" rx="8" fill="#1b3a2a" stroke="#06d6a0" stroke-width="1.5"/><text x="597" y="96" fill="#8affd1" font-size="11" text-anchor="middle" font-family="sans-serif">✅ Result</text></g>
+          <line class="zy-flow" x1="544" y1="91" x2="566" y2="91" stroke="#4a6" stroke-width="2"/>
+          <text x="320" y="166" fill="#5a6a8a" font-size="9" text-anchor="middle" font-family="sans-serif">Parse → dispatch → collaborate → trace · every card traceable</text>
+        </svg>
+      </div>
+      <p>Skills are stateless — install, run, forget. ZhiYi gives them memory: eight agent roles break a goal into tasks, run the entire chain, and save every lesson as auditable cards.</p>
+      <ul class="featured-features">
+        <li>Eight agent roles decompose goals and run the full chain — not just autocomplete</li>
+        <li>Every memory card is traceable; self-hosted, data stays on your machine</li>
+      </ul>
+      <div class="btn-group">
+        <a href="https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc" target="_blank" class="btn btn-primary">👉 Try it now</a>
+        <a href="https://github.com/anbeime/antinet" target="_blank" class="btn btn-ghost">⭐ Open source</a>
+      </div>
+    </div>
+
+    <!-- StarClaw -->
+    <div class="card card-starclaw">
+      <span class="card-icon">🌟</span>
+      <h3>StarClaw Virtual Studio OS</h3>
+      <p>19 AI personas form a virtual studio across four teams — from strategy to execution. Every persona can call the full skill library.</p>
+      <div class="team-mini">
+        <div class="team-mini-item"><b>🏛️ Strategy</b>Maslen · Lumba · Sosjo · Tante</div>
+        <div class="team-mini-item"><b>📣 Marketing</b>Leijun · Jiating · Taile · Yangmi</div>
+        <div class="team-mini-item"><b>🎨 Creative</b>Zhouxing · Hugege · Renlun · Zhangmou</div>
+        <div class="team-mini-item"><b>🛡️ Operations</b>Liuhua · Guttian · OpenClaw</div>
+      </div>
+      <p style="font-size:0.82rem;color:var(--text-3);margin-bottom:14px;">🔒 Private deployment · 13 core skills · full skill library access</p>
+      <div class="btn-group">
+        <a href="https://www.bilibili.com/video/BV1fF93B8E97/" target="_blank" class="btn btn-ghost">▶ Demo video</a>
+        <a href="https://www.bilibili.com/video/BV1fF93B8E97/" target="_blank" class="btn btn-pink">📩 Request deployment</a>
+      </div>
+    </div>
+
+    <!-- 四色卡片 -->
+    <div class="card card-cards">
+      <span class="card-icon">🎴</span>
+      <h3>Four-Color Cards<br>Knowledge System</h3>
+      <p>Turn scattered information into a searchable, reusable knowledge network. Blue facts / green decisions / yellow risks / red actions — every card traceable.</p>
+      <div class="color-row">
+        <div class="color-dot red">🔴<span>Action</span></div>
+        <div class="color-dot yellow">🟡<span>Risk</span></div>
+        <div class="color-dot blue">🔵<span>Fact</span></div>
+        <div class="color-dot green">🟢<span>Decision</span></div>
+      </div>
+      <div class="btn-group">
+        <a href="https://www.bilibili.com/video/BV1hqPhzAEwn/" target="_blank" class="btn btn-ghost" style="font-size:0.82rem;padding:8px 16px;">▶ Demo</a>
+        <a href="https://www.bilibili.com/video/BV1hqPhzAEwn/" target="_blank" class="btn btn-pink" style="font-size:0.82rem;padding:8px 16px;">📩 Deploy</a>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="card card-skills">
+      <span class="card-icon">🎨</span>
+      <h3>AI Agent Skills Library</h3>
+      <p>Curated agent skill packs: documents, content, coding, video, e-commerce, ML and more. Synced from every 24 hours.</p>
+      <div class="skill-tags">
+        <span class="skill-tag">📝 Content</span>
+        <span class="skill-tag">🎬 Video</span>
+        <span class="skill-tag">🛒 E-commerce</span>
+        <span class="skill-tag">📊 Slides</span>
+        <span class="skill-tag">💻 Coding</span>
+        <span class="skill-tag">📄 PDF / Docs</span>
+        <span class="skill-tag">🎨 Design</span>
+        <span class="skill-tag">🤖 Agents</span>
+        <span class="skill-tag">📧 Email</span>
+        <span class="skill-tag">🏥 Healthcare</span>
+        <span class="skill-tag">📊 Data / Finance</span>
+        <span class="skill-tag">📚 Education</span>
+      </div>
+      <div class="btn-group">
+        <a href="skills-en.html#sectionLocal" class="btn btn-primary">💾 Browse local skills →</a>
+        <a href="skills-en.html" class="btn btn-ghost">All skills</a>
+        <a href="index.html" class="btn btn-ghost">中文</a>
+      </div>
+    </div>
+
+    <!-- N8N -->
+    <div class="card card-n8n">
+      <span class="card-icon">⚡</span>
+      <h3>N8N Workflows</h3>
+      <p>Curated n8n workflow templates across multiple services, ready to import. Counts follow the workflow site.</p>
+      <div class="featured-grid" style="grid-template-columns:1fr 1fr;margin:16px 0 20px;">
+        <div class="featured-stat"><div class="v">Ready</div><div class="l">Workflow templates</div></div>
+        <div class="featured-stat"><div class="v">Multi</div><div class="l">Service integrations</div></div>
+      </div>
+      <a href="https://e3eb070d.n8n-workflows-bxc.pages.dev/" target="_blank" class="btn btn-primary">Browse workflows →</a>
+    </div>
+  </div>
+
+  <!-- Ecosystem -->
+  <div class="section-head" id="ecosystem">
+    <h2>🌐 TOPGO Network</h2>
+    <div class="line"></div>
+    <span class="count">14 sites live</span>
+  </div>
+
+  <div class="eco-grid">
+    <div class="eco-card">
+      <h4>🚀 Core Products</h4>
+      <div class="eco-links">
+        <a href="https://modelscope.cn/studios/magicsumi/ming-doc-intel" target="_blank" class="eco-link"><span class="status"></span>Four-color cards · Live demo<span class="arrow">→</span></a>
+        <a href="https://skill.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Skill · Skill store<span class="arrow">→</span></a>
+        <a href="https://solar.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Solar · PV storage map<span class="arrow">→</span></a>
+        <a href="https://top.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Top · Trend aggregator<span class="arrow">→</span></a>
+        <a href="https://mp.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>MP · Article distribution<span class="arrow">→</span></a>
+        <a href="https://stock.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Stock · Investment aid<span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="eco-card">
+      <h4>⚡ Productivity & Knowledge</h4>
+      <div class="eco-links">
+        <a href="https://pdf.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>PDF · Online annotator<span class="arrow">→</span></a>
+        <a href="https://excalidraw.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Excalidraw · Sketch board<span class="arrow">→</span></a>
+        <a href="https://stockbot.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>StockBot · Groq powered<span class="arrow">→</span></a>
+        <a href="https://lingxi.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>AlphaQubit · Quantum error correction<span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="eco-card">
+      <h4>🏠 Life & Data Services</h4>
+      <div class="eco-links">
+        <a href="https://game.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Game · Pixel block world<span class="arrow">→</span></a>
+        <a href="https://zf.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Rent · Tenant management<span class="arrow">→</span></a>
+        <a href="https://zc.miyucaicai.cn" target="_blank" class="eco-link"><span class="status"></span>Rights · Labor rights knowledge base<span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="contact-section">
+    <h2>📬 Join the Community</h2>
+    <p>Scan to join our WeChat group — AI, agents, sites and GEO.</p>
+    <div class="contact-badges">
+      <a href="https://skill.miyucaicai.cn" class="contact-badge cb-blue" target="_blank">🧩 Skill store</a>
+      <a href="https://modelscope.cn/studios/magicsumi/ming-doc-intel" class="contact-badge cb-green" target="_blank">🎴 Four-color cards demo</a>
+      <a href="https://solar.miyucaicai.cn" class="contact-badge cb-orange" target="_blank">☀️ PV storage</a>
+      <a href="https://github.com/anbeime/skill" class="contact-badge cb-pink" target="_blank">⭐ GitHub</a>
+    </div>
+    <div class="qr-box">
+      <img src="https://raw.githubusercontent.com/anbeime/skill/main/images/wechat-qr.jpg" alt="WeChat group QR code">
+      <p>📱 Scan with WeChat</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <p>© 2026 TOPGO Network · <a href="https://skill.miyucaicai.cn">skill.miyucaicai.cn</a> · Powered by <a href="https://github.com/anbeime" target="_blank">anbeime</a></p>
+    <p style="margin-top:6px;">GEO optimized · 26 AI crawler allowlist entries · data auto-sync every 24h</p>
+  </div>
+</footer>
+
 <script>
-// All counts are read from data files
+// ===== 首页本地技能精选（取自 data/local_skills.json，与 skills 页同源） =====
+const LOCAL_DEMOS = {
+    subtitle: () => '<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gsub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset="1" stop-color="#3a1b4a"/></linearGradient></defs><rect width="320" height="160" fill="url(#gsub)"/><circle cx="160" cy="58" r="20" fill="rgba(255,255,255,.14)"/><polygon points="153,48 153,68 173,58" fill="#fff"/><rect class="dm-slide" x="16" y="118" width="288" height="28" rx="6" fill="rgba(0,0,0,.55)"/><text class="dm-slide" x="160" y="137" fill="#fff" font-size="13" text-anchor="middle" font-family="sans-serif">“This line is worth remembering.”</text></svg>',
+    carousel: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><clipPath id="ccar"><rect x="50" y="18" width="220" height="124" rx="12"/></clipPath><g clip-path="url(#ccar)"><g class="dm-slide"><rect x="50" y="18" width="66" height="124" rx="8" fill="#ec4899"/><rect x="126" y="18" width="66" height="124" rx="8" fill="#667eea"/><rect x="202" y="18" width="66" height="124" rx="8" fill="#f59e0b"/></g></g><rect x="50" y="18" width="220" height="124" rx="12" fill="none" stroke="rgba(255,255,255,.3)"/></svg>',
+    fourcolor: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><rect x="22" y="26" width="60" height="46" rx="6" fill="#1b4f72"/><text x="52" y="55" fill="#7fd1ff" font-size="12" text-anchor="middle" font-family="sans-serif">Fact</text><rect x="92" y="26" width="60" height="46" rx="6" fill="#145a32"/><text x="122" y="55" fill="#7ff0a8" font-size="12" text-anchor="middle" font-family="sans-serif">Decision</text><rect x="162" y="26" width="60" height="46" rx="6" fill="#7d6608"/><text x="192" y="55" fill="#ffe580" font-size="12" text-anchor="middle" font-family="sans-serif">Risk</text><rect x="232" y="26" width="60" height="46" rx="6" fill="#78281f"/><text x="262" y="55" fill="#ff9a8f" font-size="12" text-anchor="middle" font-family="sans-serif">Action</text><g stroke="#456" stroke-width="1.5"><line x1="52" y1="72" x2="150" y2="112"/><line x1="122" y1="72" x2="152" y2="112"/><line x1="192" y1="72" x2="168" y2="112"/><line x1="262" y1="72" x2="170" y2="112"/></g><g class="dm-pulse"><circle cx="160" cy="122" r="20" fill="#3a2d6b" stroke="#a07cff" stroke-width="2"/><text x="160" y="127" fill="#d9c9ff" font-size="11" text-anchor="middle" font-family="sans-serif">Memory</text></g><text x="160" y="154" fill="#888" font-size="10" text-anchor="middle" font-family="sans-serif">Every card is traceable</text></svg>',
+    docparse: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><g class="dm-float"><rect x="26" y="34" width="56" height="72" rx="4" fill="#e8edf5"/><rect x="36" y="48" width="36" height="5" rx="2" fill="#94a3b8"/><rect x="36" y="60" width="36" height="5" rx="2" fill="#94a3b8"/><rect x="36" y="72" width="26" height="5" rx="2" fill="#94a3b8"/><rect x="36" y="84" width="32" height="5" rx="2" fill="#94a3b8"/></g><path class="dm-draw" d="M90 70 L128 70 M122 64 L128 70 L122 76" fill="none" stroke="#6cf" stroke-width="2.5"/><g class="dm-float" style="animation-delay:.4s"><rect x="140" y="30" width="150" height="34" rx="5" fill="#16203a" stroke="#06d6a0"/><text x="152" y="51" fill="#8affd1" font-size="10" font-family="monospace">{ type: doc, ... }</text><rect x="140" y="70" width="150" height="34" rx="5" fill="#16203a" stroke="#7fd1ff" opacity=".8"/><text x="152" y="91" fill="#bfe3ff" font-size="10" font-family="monospace">fallback L2 → L3</text></g><rect x="140" y="116" width="150" height="6" rx="3" fill="#333"/><rect class="dm-prog" x="140" y="116" width="120" height="6" rx="3" fill="#06d6a0"/><text x="215" y="142" fill="#888" font-size="10" text-anchor="middle" font-family="sans-serif">Confidence 92%</text></svg>',
+    provenance: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><path d="M40 80 H280" stroke="#334" stroke-width="3"/><g class="dm-pulse"><circle cx="60" cy="80" r="12" fill="#667eea"/><text x="60" y="84" fill="#fff" font-size="10" text-anchor="middle" font-family="sans-serif">1</text></g><circle cx="130" cy="80" r="10" fill="#ec4899"/><text x="130" y="84" fill="#fff" font-size="10" text-anchor="middle" font-family="sans-serif">2</text><circle cx="200" cy="80" r="10" fill="#f59e0b"/><text x="200" y="84" fill="#fff" font-size="10" text-anchor="middle" font-family="sans-serif">3</text><g class="dm-pulse" style="animation-delay:.6s"><circle cx="270" cy="80" r="12" fill="#06d6a0"/><text x="270" y="84" fill="#fff" font-size="10" text-anchor="middle" font-family="sans-serif">4</text></g><g fill="#9aa" font-size="9" font-family="monospace" text-anchor="middle"><text x="60" y="112">t0</text><text x="130" y="112">t1</text><text x="200" y="112">t2</text><text x="270" y="112">t3</text></g><text x="160" y="144" fill="#888" font-size="11" text-anchor="middle" font-family="sans-serif">trace_id · time window · agent</text></svg>',
+    security: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><path d="M160 30 L214 52 V90 C214 122 160 142 160 142 C160 142 106 122 106 90 V52 Z" fill="#152238" stroke="#06d6a0" stroke-width="2.5"/><g class="dm-sheen"><rect x="106" y="52" width="108" height="90" fill="rgba(6,214,160,.18)"/></g><path class="dm-draw" d="M136 88 L153 104 L188 70" fill="none" stroke="#06d6a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="22" fill="#8affd1" font-size="10" text-anchor="middle" font-family="sans-serif">Guard · PASS / REJECT</text></svg>',
+    video: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><g class="dm-float"><rect x="24" y="46" width="80" height="60" rx="4" fill="#26416e"/><rect x="120" y="46" width="80" height="60" rx="4" fill="#3a5c99"/><rect x="216" y="46" width="80" height="60" rx="4" fill="#26416e"/></g><g fill="#0f1226"><rect x="24" y="42" width="10" height="8"/><rect x="44" y="42" width="10" height="8"/><rect x="64" y="42" width="10" height="8"/><rect x="84" y="42" width="10" height="8"/><rect x="120" y="42" width="10" height="8"/><rect x="140" y="42" width="10" height="8"/><rect x="160" y="42" width="10" height="8"/><rect x="180" y="42" width="10" height="8"/><rect x="216" y="42" width="10" height="8"/><rect x="236" y="42" width="10" height="8"/><rect x="256" y="42" width="10" height="8"/><rect x="276" y="42" width="10" height="8"/></g><g class="dm-pulse"><circle cx="160" cy="76" r="16" fill="rgba(255,255,255,.9)"/><path d="M155 68 L170 76 L155 84 Z" fill="#0f1226"/></g><text x="160" y="132" fill="#888" font-size="10" text-anchor="middle" font-family="sans-serif">Script → storyboard → voice → video</text></svg>',
+    agents: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><g class="dm-spin" style="transform-origin:160px 80px"><circle cx="160" cy="26" r="10" fill="#667eea"/><circle cx="228" cy="53" r="10" fill="#ec4899"/><circle cx="228" cy="107" r="10" fill="#f59e0b"/><circle cx="160" cy="134" r="10" fill="#06d6a0"/><circle cx="92" cy="107" r="10" fill="#a07cff"/><circle cx="92" cy="53" r="10" fill="#7fd1ff"/></g><g stroke="#456" stroke-width="1"><line x1="160" y1="26" x2="160" y2="80"/><line x1="228" y1="53" x2="160" y2="80"/><line x1="228" y1="107" x2="160" y2="80"/><line x1="160" y1="134" x2="160" y2="80"/><line x1="92" y1="107" x2="160" y2="80"/><line x1="92" y1="53" x2="160" y2="80"/></g><g class="dm-pulse"><circle cx="160" cy="80" r="20" fill="#3a2d6b" stroke="#a07cff" stroke-width="2"/><text x="160" y="85" fill="#d9c9ff" font-size="10" text-anchor="middle" font-family="sans-serif">Orchestrate</text></g></svg>',
+    rap: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#1a1030"/><g fill="#ff5c8a"><rect x="64" y="52" width="14" height="46" rx="7"/><rect x="64" y="94" width="14" height="7" rx="3"/></g><g fill="#5cc8ff"><rect x="242" y="52" width="14" height="46" rx="7"/><rect x="242" y="94" width="14" height="7" rx="3"/></g><g class="dm-pulse" stroke="#fff" stroke-width="2" fill="none"><path d="M88 66 q14 -18 28 0 q14 18 28 0"/><path d="M204 66 q14 -18 28 0 q14 18 28 0"/></g><text x="160" y="142" fill="#fff" font-size="12" text-anchor="middle" font-family="sans-serif" letter-spacing="2">RAP BATTLE</text></svg>',
+    wireframe: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><g fill="none" stroke="#7fd1ff" stroke-width="2" stroke-linejoin="round" class="dm-draw"><polygon points="160,38 212,66 212,114 160,142 108,114 108,66"/><line x1="160" y1="38" x2="160" y2="90"/><line x1="108" y1="66" x2="160" y2="90"/><line x1="212" y1="66" x2="160" y2="90"/><line x1="160" y1="90" x2="160" y2="142"/><line x1="108" y1="114" x2="160" y2="90"/><line x1="212" y1="114" x2="160" y2="90"/></g></svg>',
+    anatomy: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#0f1226"/><g class="dm-float"><g class="dm-spin" style="transform-origin:120px 80px"><circle cx="120" cy="80" r="26" fill="none" stroke="#ffd166" stroke-width="3"/><g stroke="#ffd166" stroke-width="3"><line x1="120" y1="46" x2="120" y2="34"/><line x1="120" y1="114" x2="120" y2="126"/><line x1="86" y1="80" x2="74" y2="80"/><line x1="154" y1="80" x2="166" y2="80"/><line x1="96" y1="56" x2="88" y2="48"/><line x1="144" y1="104" x2="152" y2="112"/><line x1="144" y1="56" x2="152" y2="48"/><line x1="96" y1="104" x2="88" y2="112"/></g></g></g><g class="dm-float" style="animation-delay:.6s"><rect x="186" y="60" width="40" height="40" rx="6" fill="none" stroke="#06d6a0" stroke-width="3"/><line x1="206" y1="60" x2="206" y2="40" stroke="#06d6a0" stroke-width="3"/><circle cx="206" cy="38" r="4" fill="#06d6a0"/></g><line x1="146" y1="80" x2="186" y2="80" stroke="#888" stroke-dasharray="4"/></svg>',
+    card3d: () => '<svg viewBox="0 0 320 160"><defs><linearGradient id="gc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a07cff"/><stop offset=".5" stop-color="#6cf"/><stop offset="1" stop-color="#f59e0b"/></linearGradient></defs><rect width="320" height="160" fill="#0f1226"/><g class="dm-float"><rect x="118" y="34" width="84" height="100" rx="10" fill="#3a2d6b" stroke="#a07cff" stroke-width="2"/><rect x="132" y="48" width="56" height="56" rx="6" fill="url(#gc3)"/><rect x="132" y="112" width="56" height="8" rx="4" fill="#a07cff" opacity=".6"/><g class="dm-sheen"><rect x="118" y="34" width="26" height="100" fill="rgba(255,255,255,.22)"/></g></g></svg>',
+    handraw: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#fbf6ec"/><path class="dm-draw2" d="M30 110 C 70 50, 120 40, 150 86 S 250 140, 290 64" fill="none" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400" style="animation:dmDraw 3s ease forwards infinite alternate"/></svg>',
+    explainer: () => '<svg viewBox="0 0 320 160"><rect width="320" height="160" fill="#000"/><g class="dm-slide" fill="#fff"><rect x="34" y="36" width="130" height="14" rx="3"/><rect x="34" y="60" width="210" height="14" rx="3" opacity=".6"/><rect x="34" y="84" width="160" height="14" rx="3" opacity=".4"/></g><rect x="34" y="128" width="252" height="6" rx="3" fill="#333"/><rect class="dm-prog" x="34" y="128" width="252" height="6" rx="3" fill="#06d6a0"/></svg>'
+};
+const LOCAL_PRIORITY = ['antinet-four-color-cards','antinet-security-scan','antinet-doc-parse','antinet-provenance'];
+const LOCAL_LINKS = {
+    'archify': 'https://github.com/tt-a1i/archify',
+    'diagram-design': 'https://github.com/cathrynlavery/diagram-design',
+    'mattpocock-skills': 'https://github.com/mattpocock/skills',
+    'native-subtitle-quote-image': 'https://github.com/chengyi-ai/native-subtitle-quote-image',
+    'cy-carousel-skill': 'https://github.com/chengyi-ai/cy-carousel-skill',
+    'hairline': 'https://github.com/lucasmarkes/hairline',
+    'anatomy': 'https://github.com/wheresryan22/anatomy',
+    'machine-skill': 'https://github.com/AirsupHQ/machine-skill',
+    'ancient-rap-battle': 'https://github.com/10291124jcjc-dotcom/ancient-rap-battle',
+    'lemo-opuscar': 'https://github.com/lemomo-ai/lemo-opuscar',
+    'awesome-jev': 'https://github.com/BeatAPI/awesome-jev',
+    'RuiC-card-skill': 'https://github.com/HRuiCcc/RuiC-card-skill',
+    'handraw-style': 'https://github.com/yang0/handraw-style',
+    'anything2explainer': 'https://github.com/Vincentwei1021/anything2explainer',
+    'threejs-scroll-worlds': 'https://github.com/getedgehq/skills/tree/main/threejs-scroll-worlds',
+    'scrollytelling-web': 'https://github.com/marcmarti9/agentit/tree/main/skills/scrollytelling-web',
+    'jack-scroll-3d-sites': 'https://github.com/radustefandumitru/agenticsupercharge/tree/main/skills/jack-scroll-3d-sites'
+};
+const CATEGORY_EN = {"内容创作与发布": "Content & Publishing", "视频创作": "Video Creation", "电商与营销": "E-commerce", "PPT与演示": "Presentations", "语音与音频": "Voice & Audio", "数字人与视频配音": "Avatars & Dubbing", "文档与分析": "Documents & Analysis", "智能体协作": "Agent Collaboration", "产品与项目管理": "Product & Project", "设计与可视化": "Design & Visual", "AI 创意与可视化": "AI Creative", "文档处理": "Document Processing", "技能管理": "Skill Management", "财务分析": "Finance", "文化创作": "Cultural Creation", "邮件与办公自动化": "Email & Office", "医疗与行业 Agent": "Healthcare Agents", "收录开源技能": "Open-source Skills"};
+function catEn(c) { return CATEGORY_EN[c] || 'Local skill'; }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
 (function () {
-  var set = function (id, n) {
-    var el = document.getElementById(id);
-    if (el) el.textContent = Number(n).toLocaleString();
-  };
-  fetch('data/skills.json?ts=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-    var skills = d.skills || [];
-    set('enSearchCount', skills.length || d.total || 0);
-    set('enTrendingCount', skills.filter(function (s) { return s.trending === true; }).length);
-  }).catch(function () {});
   fetch('data/local_skills.json?ts=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
-    var n = (d.metadata && d.metadata.total_skills) || 0;
-    if (!n && d.categories) {
-      for (var k in d.categories) n += (d.categories[k].skills || []).length;
+    // 首页精选卡片
+    var det = d.skill_details || {};
+    var items = [];
+    var cats = d.categories || {};
+    for (var cat in cats) {
+      var list = cats[cat].skills || [];
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        var name = (typeof s === 'string') ? s : s.name;
+        if (!name) continue;
+        var dd = det[name] || {};
+        items.push({
+          name: name, category: cat,
+          title: dd.title_en || (typeof s === 'object' && s.title_en) || name,
+          desc: dd.description_en || (typeof s === 'object' && s.description_en) || '',
+          demo: dd.demo || null,
+          license: dd.license || '',
+          link: LOCAL_LINKS[name] || ('https://github.com/anbeime/skill')
+        });
+      }
     }
-    set('enLocalCount', n);
-  }).catch(function () {});
+    // 排序：知易4置顶 → 有示意图 → 其余
+    function rank(it) {
+      if (it.demo && LOCAL_PRIORITY.indexOf(it.name) >= 0) return 3;
+      if (it.demo) return 2;
+      return 1;
+    }
+    items.sort(function (a, b) {
+      var ra = rank(a), rb = rank(b);
+      if (ra !== rb) return rb - ra;
+      if (ra === 3) return LOCAL_PRIORITY.indexOf(a.name) - LOCAL_PRIORITY.indexOf(b.name);
+      return 0;
+    });
+    var top = items.slice(0, 8);   // show top 8 only
+    var grid = document.getElementById('localGrid');
+    var html = '';
+    for (var j = 0; j < top.length; j++) {
+      var it = top[j];
+      var isZy = LOCAL_PRIORITY.indexOf(it.name) >= 0;
+      html += '<a class="local-card" href="' + esc(it.link) + '" target="_blank" rel="noopener">';
+      if (it.demo && LOCAL_DEMOS[it.demo]) html += '<div class="lc-demo">' + LOCAL_DEMOS[it.demo]() + '</div>';
+      html += '<div class="lc-body">';
+      html += '<div class="lc-top"><span class="lc-name">' + esc(it.title) + '</span>';
+      html += '<span class="lc-badge' + (isZy ? '' : ' plain') + '">' + (isZy ? 'ZhiYi' : 'LOCAL') + '</span></div>';
+      if (it.desc) html += '<div class="lc-desc">' + esc(it.desc) + '</div>';
+      html += '<div class="lc-cat">' + catEn(it.category) + (it.license ? ' · ' + esc(it.license) : '') + '</div>';
+      html += '</div></a>';
+    }
+    grid.innerHTML = html;
+    var cnt = document.getElementById('localSkillCount');
+    var total = (d.metadata && d.metadata.total_skills) || items.length;
+    if (cnt) cnt.textContent = total + ' skills · showing top ' + top.length;
+  }).catch(function (e) {
+    var grid = document.getElementById('localGrid');
+    if (grid) grid.innerHTML = '<div class="local-card"><div class="lc-body"><div class="lc-desc">Load failed: ' + esc(e.message) + '</div></div></div>';
+  });
 })();
 </script>
 </body>

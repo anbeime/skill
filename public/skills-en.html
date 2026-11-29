@@ -487,6 +487,8 @@
             allOfficialSkills = officialData.skills || [];
             allLocalSkills = buildLocalSkillsList(localData);
             updateStats();
+            const q = new URLSearchParams(location.search).get('q');
+            if (q) document.getElementById('searchBox').value = q;
             render();
             scrollToHash();
         } catch (e) {
@@ -607,8 +609,11 @@
     function matchSearch(s, term, categoryFilter) {
         if (categoryFilter && s.category !== categoryFilter) return false;
         if (!term) return true;
-        const haystack = [s.name, s.description_cn, s.description_en, s.category || '', s.source || '']
-            .join(' ').toLowerCase();
+        const haystack = [
+            s.name, s.description, s.description_cn, s.description_en,
+            s.title_cn || '', s.title_en || '', s.category || '', s.source || '',
+            (s.tags || []).join(' ')
+        ].join(' ').toLowerCase();
         return haystack.includes(term);
     }
 
