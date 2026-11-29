@@ -1,7 +1,7 @@
 # 🎯 技能商店 - Skill Store
 
 > 🧠 **技能装了一堆，却每次都从零开始？** [知易 Antinet](https://github.com/anbeime/antinet) 是本地优先的 Agent 工作区：八署 Agent 拆任务、跑完整链路；四色卡片（蓝事实 / 绿决策 / 黄风险 / 红行动）记住每次执行，每张可溯源。技能不再是一次性工具，而是越用越懂你的执行层。
-> 👉 **[免费试用预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)** · [⭐ 开源仓库](https://github.com/anbeime/antinet) · [📖 主理人履历](FOUNDER.md)
+> 👉 **[免费试用预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)** · [⭐ 开源仓库](https://github.com/anbeime/antinet) · [📖 主理人履历](FOUNDER.md) · [💬 交流社区](https://github.com/anbeime/skill/discussions)
 
 [![Stars](https://img.shields.io/github/stars/anbeime/skill?style=social)](https://github.com/anbeime/skill/stargazers)
 [![Forks](https://img.shields.io/github/forks/anbeime/skill?style=social)](https://github.com/anbeime/skill/network/members)
@@ -14442,6 +14442,7 @@ Common CLI flows:
 有任何问题、建议或合作需求，欢迎通过以下方式联系：
 
 - 🐙 **GitHub Issues**：[提交Issue](https://github.com/anbeime/skill/issues)
+- 💬 **GitHub Discussions**：[参与讨论](https://github.com/anbeime/skill/discussions)（提问 / 分享用法 / 提需求）
 - 💬 **微信交流群**：扫码加入（备注「技能」）
 - 📮 **公众号**：关注「TOPGO智能AI123」，每日AI工具与Agent实战干货
 

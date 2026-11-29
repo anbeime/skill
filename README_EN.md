@@ -1,7 +1,7 @@
 # 🎯 Skill Store
 
 > 🧠 **Skills are stateless — install, run, forget.** [Antinet Zhiyi](https://github.com/anbeime/antinet) gives them memory: every run becomes an auditable card (blue facts / green decisions / yellow risks / red actions). Local-first, BYOK, data stays on your machine.
-> 👉 **[Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)** · [⭐ GitHub](https://github.com/anbeime/antinet) · [📖 Founder profile](FOUNDER.md)
+> 👉 **[Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)** · [⭐ GitHub](https://github.com/anbeime/antinet) · [📖 Founder profile](FOUNDER.md) · [💬 Community](https://github.com/anbeime/skill/discussions)
 
 [![Stars](https://img.shields.io/github/stars/anbeime/skill?style=social)](https://github.com/anbeime/skill/stargazers)
 [![Forks](https://img.shields.io/github/forks/anbeime/skill?style=social)](https://github.com/anbeime/skill/network/members)
@@ -14378,7 +14378,7 @@ Skills are stateless — install, run, forget. Every session starts from zero. I
 - **Hosted plans available** — no token resale, BYOK (bring your own keys); pricing TBA
 - **Enterprise private deployment** — on-prem / air-gapped available
 
-→ [Antinet repo](https://github.com/anbeime/antinet) · [Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)
+→ [Antinet repo](https://github.com/anbeime/antinet) · [Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc) · [💬 Community discussions](https://github.com/anbeime/skill/discussions)
 
 ---
 
