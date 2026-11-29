@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Agent Skills - 技能商店（动态搜索 · 186 个）</title>
+    <title>AI Agent Skills - 技能商店（动态搜索）</title>
     <style>
         * {
             margin: 0;
@@ -391,7 +391,7 @@
     <div class="header">
         <div class="header-content">
             <h1>🎯 AI Agent Skills 技能商店</h1>
-            <p>186 个技能 · 本地优先 · 动态搜索 · 同步自 anbeime/skill</p>
+            <p>89 个本地技能 + 268 个官方索引 · 本地优先 · 动态搜索 · 同步自 anbeime/skill</p>
             <div class="header-nav">
                 <a href="index.html">← 返回首页</a>
                 <a href="skills-en.html">English</a>
@@ -538,6 +538,8 @@
             ]);
             allOfficialSkills = officialData.skills || [];
             allLocalSkills = buildLocalSkillsList(localData);
+            const q = new URLSearchParams(location.search).get('q');
+            if (q) document.getElementById('searchBox').value = q;
             updateStats();
             render();
             scrollToHash();
@@ -662,8 +664,12 @@
     function matchSearch(s, term, categoryFilter) {
         if (categoryFilter && s.category !== categoryFilter) return false;
         if (!term) return true;
-        const haystack = [s.name, s.description, s.category || '', s.source || '']
-            .join(' ').toLowerCase();
+        const haystack = [
+            s.name, s.description, s.category || '', s.source || '',
+            s.title_cn || '', s.title_en || '',
+            s.description_cn || '', s.description_en || '',
+            (s.tags || []).join(' ')
+        ].join(' ').toLowerCase();
         return haystack.includes(term);
     }
 
