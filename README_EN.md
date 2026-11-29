@@ -14375,7 +14375,7 @@ Common CLI flows:
 Skills are stateless — install, run, forget. Every session starts from zero. If you want each execution to persist as auditable memory (blue facts / green decisions / yellow risks / red actions), take a look at **Antinet Zhiyi** — a local-first agent workspace that turns skills into a persistent, traceable execution layer.
 
 - **Self-host free** — MIT community edition; your data never leaves your machine
-- **Hosted from $9/seat** — no token resale, BYOK (bring your own keys)
+- **Hosted plans available** — no token resale, BYOK (bring your own keys); pricing TBA
 - **Enterprise private deployment** — on-prem / air-gapped available
 
 → [Antinet repo](https://github.com/anbeime/antinet) · [Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)

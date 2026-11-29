@@ -14424,7 +14424,7 @@ Common CLI flows:
 技能是**无状态**的：装上、跑一次、下次从零开始。如果你希望每一次执行都沉淀成可审计的记忆（蓝卡事实 / 绿卡决策 / 黄卡风险 / 红卡行动），看看 **知易 Antinet** —— 本地优先的 Agent 工作区，把技能变成可持续、可溯源的执行层。
 
 - **免费自托管**：MIT 社区版，数据留在自己机器上
-- **托管版 $9/席起**：不做 token 转售，支持 BYOK（自带密钥）
+- **托管版可选**：不做 token 转售，支持 BYOK（自带密钥）；定价待定
 - **企业私有化部署**：内网 / 离线环境可落地
 
 → [开源仓库](https://github.com/anbeime/antinet) · [免费试用预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)
