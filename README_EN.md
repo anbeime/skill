@@ -1,5 +1,8 @@
 # 🎯 Skill Store
 
+> 🧠 **Skills are stateless — install, run, forget.** [Antinet Zhiyi](https://github.com/anbeime/antinet) gives them memory: every run becomes an auditable card (blue facts / green decisions / yellow risks / red actions). Local-first, BYOK, data stays on your machine.
+> 👉 **[Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)** · [⭐ GitHub](https://github.com/anbeime/antinet) · [📖 Founder profile](FOUNDER.md)
+
 [![Stars](https://img.shields.io/github/stars/anbeime/skill?style=social)](https://github.com/anbeime/skill/stargazers)
 [![Forks](https://img.shields.io/github/forks/anbeime/skill?style=social)](https://github.com/anbeime/skill/network/members)
 [![Last Commit](https://img.shields.io/github/last-commit/anbeime/skill)](https://github.com/anbeime/skill/commits/main)
@@ -16,10 +19,6 @@ The most comprehensive and frequently updated AI Agent skill library, featuring 
 [![Trending](https://img.shields.io/badge/Trending-GitHub%20Live-ec4899?style=flat-square)](https://github.com/anbeime/skill/blob/main/public/data/skills.json)
 [![Backup Coverage](https://img.shields.io/badge/Backup%20Coverage-100%25-success?style=flat-square)](https://github.com/anbeime/skill)
 [![Auto Update](https://img.shields.io/badge/Update-Every%2024h-orange?style=flat-square)](https://github.com/anbeime/skill)
-
-> 🧠 **Installed a stack of skills — but every run starts from zero?** [Antinet Zhiyi](https://github.com/anbeime/antinet) is a local-first agent workspace: eight agent roles break a goal into tasks and run the whole chain, while four-color cards (blue facts / green decisions / yellow risks / red actions) turn every execution into auditable, traceable memory. Skills stop being one-off tools and become an execution layer that learns your work.
-> Self-host free (community edition) · hosted plans available · enterprise private deployment.
-> [👉 Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc) · [⭐ GitHub](https://github.com/anbeime/antinet) · [📖 Founder profile](FOUNDER.md)
 
 ## 📊 Statistics
 
