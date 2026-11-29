@@ -4,7 +4,7 @@
     "core_skills": 26,
     "sub_skills": 30,
     "system_builtin": 6,
-    "last_updated": "2026-11-28",
+    "last_updated": "2026-11-29",
     "location": "D:\\tool\\skills",
     "backup_location": "D:\\tool\\skills\\skill压缩文件",
     "backup_coverage": "100%",
@@ -194,15 +194,15 @@
   },
   "statistics": {
     "by_api_requirement": {
-      "必需API": 15,
       "完全免费": 32,
+      "必需API": 15,
       "可选API": 20
     },
     "by_usage_frequency": {
-      "⭐⭐⭐": 21,
-      "⭐⭐⭐⭐⭐": 10,
       "⭐⭐": 12,
-      "⭐⭐⭐⭐": 24
+      "⭐⭐⭐⭐": 24,
+      "⭐⭐⭐⭐⭐": 10,
+      "⭐⭐⭐": 21
     }
   },
   "highlights": {
