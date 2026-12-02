@@ -3,6 +3,15 @@
 > 🧠 **Skills are stateless — install, run, forget.** [Antinet Zhiyi](https://github.com/anbeime/antinet) gives them memory: every run becomes an auditable card (blue facts / green decisions / yellow risks / red actions). Local-first, BYOK, data stays on your machine.
 > 👉 **[Book a free trial](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)** · [⭐ GitHub](https://github.com/anbeime/antinet) · [📖 Founder profile](FOUNDER.md) · [💬 Community](https://github.com/anbeime/skill/discussions)
 
+<details>
+<summary>💬 Chinese-speaking community? Scan to join (click to expand)</summary>
+
+| WeChat group (mention "skills") | WeChat official account "TOPGO智能AI123" |
+|:---:|:---:|
+| <img src="images/wechat-qr.jpg" alt="WeChat group QR" width="160"> | <img src="images/gzh-qr-topgo.jpg" alt="TOPGO official account QR" width="160"> |
+
+</details>
+
 [![Stars](https://img.shields.io/github/stars/anbeime/skill?style=social)](https://github.com/anbeime/skill/stargazers)
 [![Forks](https://img.shields.io/github/forks/anbeime/skill?style=social)](https://github.com/anbeime/skill/network/members)
 [![Last Commit](https://img.shields.io/github/last-commit/anbeime/skill)](https://github.com/anbeime/skill/commits/main)

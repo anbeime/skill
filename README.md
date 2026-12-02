@@ -3,6 +3,15 @@
 > 🧠 **技能装了一堆，却每次都从零开始？** [知易 Antinet](https://github.com/anbeime/antinet) 是本地优先的 Agent 工作区：八署 Agent 拆任务、跑完整链路；四色卡片（蓝事实 / 绿决策 / 黄风险 / 红行动）记住每次执行，每张可溯源。技能不再是一次性工具，而是越用越懂你的执行层。
 > 👉 **[免费试用预约](https://vcn9bv28ym2o.feishu.cn/share/base/shrcn9wdoM01PzUqdVKY0q73rnc)** · [⭐ 开源仓库](https://github.com/anbeime/antinet) · [📖 主理人履历](FOUNDER.md) · [💬 交流社区](https://github.com/anbeime/skill/discussions)
 
+<details>
+<summary>💬 想交流？扫码进技能群 / 关注公众号（点击展开）</summary>
+
+| 微信交流群（备注「技能」） | 公众号「TOPGO智能AI123」 |
+|:---:|:---:|
+| <img src="images/wechat-qr.jpg" alt="微信交流群二维码" width="160"> | <img src="images/gzh-qr-topgo.jpg" alt="TOPGO智能AI123公众号二维码" width="160"> |
+
+</details>
+
 [![Stars](https://img.shields.io/github/stars/anbeime/skill?style=social)](https://github.com/anbeime/skill/stargazers)
 [![Forks](https://img.shields.io/github/forks/anbeime/skill?style=social)](https://github.com/anbeime/skill/network/members)
 [![Last Commit](https://img.shields.io/github/last-commit/anbeime/skill)](https://github.com/anbeime/skill/commits/main)
