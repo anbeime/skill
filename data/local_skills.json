@@ -201,9 +201,9 @@
   },
   "statistics": {
     "by_api_requirement": {
+      "完全免费": 32,
       "必需API": 15,
-      "可选API": 20,
-      "完全免费": 32
+      "可选API": 20
     },
     "by_usage_frequency": {
       "⭐⭐⭐⭐⭐": 10,
