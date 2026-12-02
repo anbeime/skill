@@ -48,7 +48,7 @@
 <!-- LOCAL-SKILLS-START -->
 ## 💾 本地技能库
 
-共 **89** 个精选技能，按用途分类（最后同步 2026-12-01，由 `scripts/sync_frontend.py` 自动生成本段）。
+共 **96** 个精选技能，按用途分类（最后同步 2026-12-02，由 `scripts/sync_frontend.py` 自动生成本段）。
 
 ### 内容创作与发布（10个）
 - **content-creation-publisher**
@@ -170,10 +170,17 @@
 ### 医疗与行业 Agent（1个）
 - **hospital_agent_upgrade**
 
-### 收录开源技能（3个）
+### 收录开源技能（10个）
 - **archify**
 - **diagram-design**
 - **mattpocock-skills**
+- **stitch-skills**  - 基于 Stitch MCP server 的 Agent Skills 开放标准技能库，可被 Antigravity/Gemini CLI/Claude Code 等编码 Agent 直接调用。
+- **Claude-BugHunter**  - Claude Code 漏洞挖掘技能包：85 个技能、16 个斜杠命令，覆盖 24 类核心漏洞的 681 个已披露报告模式。
+- **app-store-compliance**  - 规避 App Store / Google Play 审核拒绝的开放 playbook 与提审前守卫：128 个拒绝模式、隐私清单、数据安全检查与 117 项跟踪期限。
+- **firecrawl**  - 面向 Agent 的知识基础设施，把 Agent 连接到 Web 与 Alexandria 全域资料库。
+- **autoclip**  - 开源 OpusClip 替代：本地优先 AI 视频剪辑 + MCP server，一键把播客/访谈长视频剪成短视频并生成字幕、封面与发布文案。
+- **CLI-Anything**  - 让所有软件 Agent-Native 的 CLI 工具集与 CLI-Hub。
+- **minimind**  - 两小时从零训练 64M 参数大模型的开源配方。
 
 <!-- LOCAL-SKILLS-END -->
 ## 🌟 收录开源技能（4个 · 额外收录，不计入上方 69 个）

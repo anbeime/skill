@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "total_skills": 89,
+    "total_skills": 96,
     "core_skills": 26,
     "sub_skills": 30,
     "system_builtin": 6,
-    "last_updated": "2026-12-01",
+    "last_updated": "2026-12-02",
     "location": "D:\\tool\\skills",
     "backup_location": "D:\\tool\\skills\\skill压缩文件",
     "backup_coverage": "100%",
@@ -183,26 +183,33 @@
       ]
     },
     "收录开源技能": {
-      "count": 4,
+      "count": 11,
       "skills": [
         "archify",
         "diagram-design",
         "mattpocock-skills",
-        "srt-whiteboard-animation"
+        "srt-whiteboard-animation",
+        "stitch-skills",
+        "Claude-BugHunter",
+        "app-store-compliance",
+        "firecrawl",
+        "autoclip",
+        "CLI-Anything",
+        "minimind"
       ]
     }
   },
   "statistics": {
     "by_api_requirement": {
-      "完全免费": 32,
+      "必需API": 15,
       "可选API": 20,
-      "必需API": 15
+      "完全免费": 32
     },
     "by_usage_frequency": {
-      "⭐⭐⭐": 21,
+      "⭐⭐⭐⭐⭐": 10,
       "⭐⭐": 12,
       "⭐⭐⭐⭐": 24,
-      "⭐⭐⭐⭐⭐": 10
+      "⭐⭐⭐": 21
     }
   },
   "highlights": {
@@ -653,6 +660,137 @@
         "知易"
       ],
       "demo": "meeting"
+    },
+    "stitch-skills": {
+      "title_cn": "Stitch 技能库",
+      "title_en": "Stitch Skills",
+      "description_cn": "基于 Stitch MCP server 的 Agent Skills 开放标准技能库，可被 Antigravity/Gemini CLI/Claude Code 等编码 Agent 直接调用。",
+      "description_en": "Agent Skills library for the Stitch MCP server, following the Agent Skills open standard for coding agents.",
+      "author": "google-labs-code",
+      "repo": "https://github.com/google-labs-code/stitch-skills",
+      "license": "Apache-2.0",
+      "tags": [
+        "Agent Skills",
+        "MCP",
+        "Stitch",
+        "开放标准"
+      ],
+      "stars": 15292,
+      "trend_score": 22,
+      "collected_date": "2026-12-01",
+      "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
+    },
+    "Claude-BugHunter": {
+      "title_cn": "Claude 漏洞猎手",
+      "title_en": "Claude BugHunter",
+      "description_cn": "Claude Code 漏洞挖掘技能包：85 个技能、16 个斜杠命令，覆盖 24 类核心漏洞的 681 个已披露报告模式。",
+      "description_en": "Claude Code skill bundle for bug hunting: 85 skills, 16 slash commands, 681 disclosed-report patterns across 24 vulnerability classes.",
+      "author": "elementalsouls",
+      "repo": "https://github.com/elementalsouls/Claude-BugHunter",
+      "license": "MIT",
+      "tags": [
+        "Claude Code",
+        "安全",
+        "红队",
+        "漏洞挖掘"
+      ],
+      "stars": 31801,
+      "trend_score": 11,
+      "collected_date": "2026-12-01",
+      "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
+    },
+    "app-store-compliance": {
+      "title_cn": "应用上架合规",
+      "title_en": "App Store Compliance",
+      "description_cn": "规避 App Store / Google Play 审核拒绝的开放 playbook 与提审前守卫：128 个拒绝模式、隐私清单、数据安全检查与 117 项跟踪期限。",
+      "description_en": "Open playbook and pre-submission guard for App Store / Google Play: 128 rejection patterns, privacy manifest, data-safety checks.",
+      "author": "mjmirza",
+      "repo": "https://github.com/mjmirza/app-store-compliance",
+      "license": "NOASSERTION",
+      "tags": [
+        "合规",
+        "上架审核",
+        "Skill",
+        "Playbook"
+      ],
+      "stars": 10209,
+      "trend_score": 11,
+      "collected_date": "2026-12-01",
+      "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
+    },
+    "firecrawl": {
+      "title_cn": "Firecrawl",
+      "title_en": "Firecrawl",
+      "description_cn": "面向 Agent 的知识基础设施，把 Agent 连接到 Web 与 Alexandria 全域资料库。",
+      "description_en": "Knowledge infrastructure to make agents smarter, connecting agents to the web and the Alexandria library.",
+      "author": "firecrawl",
+      "repo": "https://github.com/firecrawl/firecrawl",
+      "license": "AGPL-3.0",
+      "tags": [
+        "Agent",
+        "知识基础设施",
+        "Web 抓取",
+        "MCP"
+      ],
+      "stars": 214578,
+      "trend_score": 8,
+      "collected_date": "2026-12-01",
+      "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
+    },
+    "autoclip": {
+      "title_cn": "AutoClip",
+      "title_en": "AutoClip",
+      "description_cn": "开源 OpusClip 替代：本地优先 AI 视频剪辑 + MCP server，一键把播客/访谈长视频剪成短视频并生成字幕、封面与发布文案。",
+      "description_en": "Open-source OpusClip alternative: local-first AI clipping and MCP server, turning long videos into shorts with captions and covers.",
+      "author": "zhouxiaoka",
+      "repo": "https://github.com/zhouxiaoka/autoclip",
+      "license": "MIT",
+      "tags": [
+        "视频剪辑",
+        "local-first",
+        "MCP",
+        "短视频"
+      ],
+      "stars": 20230,
+      "trend_score": 6,
+      "collected_date": "2026-12-01",
+      "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
+    },
+    "CLI-Anything": {
+      "title_cn": "CLI-Anything",
+      "title_en": "CLI-Anything",
+      "description_cn": "让所有软件 Agent-Native 的 CLI 工具集与 CLI-Hub。",
+      "description_en": "Making ALL software Agent-Native, with a CLI-Hub for agent-native command-line tools.",
+      "author": "HKUDS",
+      "repo": "https://github.com/HKUDS/CLI-Anything",
+      "license": "Apache-2.0",
+      "tags": [
+        "Agent",
+        "CLI",
+        "Agent-Native"
+      ],
+      "stars": 69453,
+      "trend_score": 4,
+      "collected_date": "2026-12-01",
+      "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
+    },
+    "minimind": {
+      "title_cn": "miniMind",
+      "title_en": "miniMind",
+      "description_cn": "两小时从零训练 64M 参数大模型的开源配方。",
+      "description_en": "Train a 64M LLM from scratch in two hours.",
+      "author": "jingyaogong",
+      "repo": "https://github.com/jingyaogong/minimind",
+      "license": "Apache-2.0",
+      "tags": [
+        "LLM",
+        "端侧训练",
+        "开源配方"
+      ],
+      "stars": 74314,
+      "trend_score": 4,
+      "collected_date": "2026-12-01",
+      "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
     }
   },
   "update_log": [
@@ -716,6 +854,20 @@
       "version": "2.4",
       "date": "2026-11-18",
       "note": "新增知易系统4技能与高频技能的动态示意图映射；可视化技能前置；首页知易展示区"
+    },
+    {
+      "date": "2026-12-01",
+      "version": "trending-collect",
+      "changes": [
+        "收录 GitHub Trending 重点候选 7 个: stitch-skills, Claude-BugHunter, app-store-compliance, firecrawl, autoclip, CLI-Anything, minimind（来源 GitHub API 核实 star/license）"
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "version": "auto-sync",
+      "changes": [
+        "前端/README 同步：技能总数 89 → 96（合并 data/ 与 public/ 分叉）"
+      ]
     }
   ]
 }
