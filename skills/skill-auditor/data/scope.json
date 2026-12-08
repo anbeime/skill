@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "project": "ECV2026 Skill资产体检官·代码审查去除冗余",
+    "version": "v0.2",
+    "skill_root": "",
+    "note": "纯本地扫描，零外部 LLM 调用（数据不出域）。所有数字来自真实扫描，禁编造。"
+  },
+  "targets": [
+    { "path": "skillhub-collection/skills", "type": "dir_scan", "recursive": false, "label": "主代码库(真实技能仓库)" },
+    { "path": "*.skill", "type": "top_export", "max_scan": 40, "label": "顶层 .skill 导出(采样查重复资产)" }
+  ],
+  "license_scan_file": "_lic_scan.json",
+  "junk_dirs": ["_empty", "_quarantine", "anbeime-skill-push-tmp", "_dist_lic_scan", "_core_hash_manifest"],
+  "thresholds": {
+    "name_similarity": 0.80,
+    "content_dup_exact": true,
+    "semantic_similarity": 0.62,
+    "semantic_min_tokens": 20,
+    "prompt_line_ratio": 0.90,
+    "prompt_min_len": 20,
+    "semantic_max_findings": 40
+  },
+  "rules": [
+    {
+      "id": "R-DUP-NAME",
+      "dim": "功能重叠",
+      "level": "red",
+      "threshold": 0.80,
+      "evidence": "名称相似度 {ratio:.2f} ≥ 阈值 {threshold}：'{a}' ≈ '{b}'（同类能力疑似重复实现）",
+      "remediation": "合并为单一技能，保留维护更活跃/文档更完整者，下线其余；统一入口。"
+    },
+    {
+      "id": "R-DUP-CONTENT",
+      "dim": "内容重复",
+      "level": "red",
+      "threshold": 1.0,
+      "evidence": "SKILL.md 内容 sha256 完全相同（hash={h8}）：'{a}' 与 '{b}' 为同一份说明书",
+      "remediation": "直接下线冗余副本，仅保留一个权威来源；建立符号链接或引用替代复制。"
+    },
+    {
+      "id": "R-LIC-NULL",
+      "dim": "许可证缺证",
+      "level": "yellow",
+      "threshold": null,
+      "evidence": "许可证扫描结果 license=null（dir='{dir}'），未声明开源许可，商用/分发存在合规不确定性",
+      "remediation": "补充 LICENSE 文件并登记 license 字段；无明确许可视为'保留所有权利'，禁止再分发。"
+    },
+    {
+      "id": "R-LIC-COMPAT",
+      "dim": "许可证冲突",
+      "level": "red",
+      "threshold": null,
+      "evidence": "检测到互不兼容的许可证共存于同一资产池：{a}(dir='{da}') 与 {b}(dir='{db}')；静态合并分发将触发合规冲突（参考 SPDX 兼容矩阵）",
+      "remediation": "隔离互不兼容组件；优先采用单一许可族；合并前做合规复核（见内置 SPDX 兼容矩阵）。"
+    },
+    {
+      "id": "R-TRACE-MISS",
+      "dim": "溯源缺失",
+      "level": "yellow",
+      "threshold": null,
+      "evidence": "技能 '{name}' 无 .source.json 上游跟踪元数据，无法追溯版本/来源/更新通道",
+      "remediation": "补 .source.json(id/repository/manifestUrl/version/skillSubdir)；纳入 scripts/update-skills.py 统一更新。"
+    },
+    {
+      "id": "R-JUNK-DIR",
+      "dim": "垃圾/孤儿目录",
+      "level": "blue",
+      "threshold": null,
+      "evidence": "命中垃圾/孤儿目录规则：'{name}' 属于 {kind}（临时备份/隔离区/空目录），无运行价值",
+      "remediation": "确认无引用后清理（先备份再删除）；从资产清单移除。"
+    },
+    {
+      "id": "R-DUP-EXPORT",
+      "dim": "重复导出",
+      "level": "yellow",
+      "threshold": null,
+      "evidence": "顶层导出 '{export}' 与主代码库技能 '{skill}' 同名/同源，属重复资产（双份维护易漂移）",
+      "remediation": "以主代码库为权威源，顶层导出改为引用或构建产出，避免手动双写。"
+    },
+    {
+      "id": "R-DUP-SEMANTIC",
+      "dim": "语义近似重复",
+      "level": "yellow",
+      "threshold": 0.62,
+      "evidence": "SKILL.md 语义近似（MinHash 估计 Jaccard={ratio:.2f} ≥ 阈值 {threshold}）：'{a}' ≈ '{b}'（非逐字相同但实现意图高度重合）",
+      "remediation": "人工比对两技能，合并为单一实现或明确职责边界；避免维护双份近似逻辑。"
+    },
+    {
+      "id": "R-DEP-CONFLICT",
+      "dim": "依赖版本冲突",
+      "level": "red",
+      "threshold": null,
+      "evidence": "依赖 '{name}' 在不同技能中被钉到互不兼容的版本：{versions}（涉及 {locs}）",
+      "remediation": "统一依赖版本或隔离运行环境（虚拟环境/容器）；建立共享依赖清单与锁文件。"
+    },
+    {
+      "id": "R-DEP-UNPINNED",
+      "dim": "依赖未锁定",
+      "level": "yellow",
+      "threshold": null,
+      "evidence": "依赖 '{name}' 未锁定版本（声明为 '{spec}'），供应链可复现性与安全补丁存在风险（涉及 {locs}）",
+      "remediation": "锁定精确版本（==x.y.z）或启用锁文件；引入依赖审计（如 pip-audit / npm audit）。"
+    },
+    {
+      "id": "R-PROMPT-REDUNDANT",
+      "dim": "Prompt冗余",
+      "level": "yellow",
+      "threshold": 0.90,
+      "evidence": "SKILL.md 内部存在重复指令段：'{line}' 出现 {n} 次，提示词冗余膨胀",
+      "remediation": "抽取为共享指令片段或模板；删除重复段，保持提示词精简可维护。"
+    }
+  ]
+}

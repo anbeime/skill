@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "total_skills": 96,
+    "total_skills": 97,
     "core_skills": 26,
     "sub_skills": 30,
     "system_builtin": 6,
@@ -150,10 +150,11 @@
       ]
     },
     "技能管理": {
-      "count": 2,
+      "count": 3,
       "skills": [
         "find-skill",
-        "skill-creator"
+        "skill-creator",
+        "skill-auditor"
       ]
     },
     "财务分析": {
@@ -201,15 +202,15 @@
   },
   "statistics": {
     "by_api_requirement": {
-      "可选API": 20,
       "完全免费": 32,
+      "可选API": 20,
       "必需API": 15
     },
     "by_usage_frequency": {
-      "⭐⭐⭐⭐": 24,
       "⭐⭐⭐": 21,
-      "⭐⭐": 12,
-      "⭐⭐⭐⭐⭐": 10
+      "⭐⭐⭐⭐": 24,
+      "⭐⭐⭐⭐⭐": 10,
+      "⭐⭐": 12
     }
   },
   "highlights": {
@@ -791,6 +792,24 @@
       "trend_score": 4,
       "collected_date": "2026-12-01",
       "source": "GitHub Trending 2026-12-01 (TOP.MIYUCAICAI.CN)"
+    },
+    "skill-auditor": {
+      "title_cn": "Skill 资产体检官",
+      "title_en": "Skill Asset Auditor",
+      "description_cn": "扫描 Agent/Skill 资产库，四阶段清点、相似度去重、许可证与溯源质检、红黄蓝分级整改，输出带真实证据的体检报告。纯本地静态分析、零外部 LLM，找不到真实资产即停止，不生成样本数据。",
+      "description_en": "Four-stage audit for Agent/Skill libraries: inventory, dedup, license & provenance QA, red/yellow/blue remediation. Local static analysis, zero external LLM; refuses to run without a real asset root.",
+      "author": "TOPGO · 知易 Antinet",
+      "repo": "https://github.com/anbeime/skill/tree/main/skills/skill-auditor",
+      "license": "CC BY-NC 4.0",
+      "tags": [
+        "技能治理",
+        "代码审查",
+        "去重",
+        "许可证",
+        "溯源",
+        "静态分析"
+      ],
+      "demo": ""
     }
   },
   "update_log": [
@@ -867,6 +886,13 @@
       "version": "auto-sync",
       "changes": [
         "前端/README 同步：技能总数 89 → 96（合并 data/ 与 public/ 分叉）"
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "version": "auto-sync",
+      "changes": [
+        "前端/README 同步：技能总数 96 → 97（合并 data/ 与 public/ 分叉）"
       ]
     }
   ]

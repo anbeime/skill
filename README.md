@@ -57,7 +57,7 @@
 <!-- LOCAL-SKILLS-START -->
 ## 💾 本地技能库
 
-共 **96** 个精选技能，按用途分类（最后同步 2026-12-08，由 `scripts/sync_frontend.py` 自动生成本段）。
+共 **97** 个精选技能，按用途分类（最后同步 2026-12-08，由 `scripts/sync_frontend.py` 自动生成本段）。
 
 ### 内容创作与发布（10个）
 - **content-creation-publisher**
@@ -161,9 +161,10 @@
 - **pdf**  - PDF 批量转 Markdown、表格抽取、合并拆分与页码重排，把重复劳动一次跑完。
 - **docx**
 
-### 技能管理（2个）
+### 技能管理（3个）
 - **find-skill**
 - **skill-creator**
+- **skill-auditor**  - 扫描 Agent/Skill 资产库，四阶段清点、相似度去重、许可证与溯源质检、红黄蓝分级整改，输出带真实证据的体检报告。纯本地静态分析、零外部 LLM，找不到真实资产即停止，不生成样本数据。
 
 ### 财务分析（3个）
 - **creating-financial-models**
