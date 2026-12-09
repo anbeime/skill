@@ -90,18 +90,19 @@ async function main() {
   };
 
   configure();
-  assert.deepEqual(resolveMiniMaxConfig().modelIds, ['MiniMax-M3.1-Flash', 'MiniMax-M3']);
+  assert.deepEqual(resolveMiniMaxConfig().modelIds, ['MiniMax-M3.1-Flash', 'MiniMax-M4', 'MiniMax-M3']);
   assert.equal(resolveMiniMaxConfig().modelId, 'MiniMax-M3.1-Flash');
   assert.deepEqual(MINIMAX_TEXT_MODEL_CONFIG.models[0].thinking, ['adaptive']);
   assert.equal(MINIMAX_TEXT_MODEL_CONFIG.models[0].max_output_tokens, 524288);
   assert.equal(MINIMAX_TEXT_MODEL_CONFIG.models[0].pricing_usd_per_million_tokens.cache_read, 0.015);
-  assert.deepEqual(MINIMAX_TEXT_MODEL_CONFIG.models[1].thinking, ['adaptive', 'disabled']);
+  assert.deepEqual(MINIMAX_TEXT_MODEL_CONFIG.models.find((model) => model.model_id === 'MiniMax-M3').thinking, ['adaptive', 'disabled']);
   assert.equal(resolveMiniMaxConfig({ model: 'custom-model' }).modelSpec, undefined);
   assert.equal(resolveMiniMaxConfig({ model: 'constructor' }).modelSpec, undefined);
   checks += 1;
 
   const scenarios = [
     { expected: 'MiniMax-M3.1-Flash' },
+    { model: 'MiniMax-M4', expected: 'MiniMax-M4' },
     { model: 'MiniMax-M3', expected: 'MiniMax-M3' },
     { model: 'MiniMax-M2.7', expected: 'MiniMax-M2.7' },
     { model: 'custom-model', expected: 'custom-model' },
@@ -121,7 +122,7 @@ async function main() {
         checkRequest(requests.at(-1), scenario.expected, region);
         if (filename !== 'server.js') {
           assert.equal(requests.at(-1).payload.max_tokens,
-            scenario.expected === 'MiniMax-M3.1-Flash' ? 16384 : 200);
+            ['MiniMax-M3.1-Flash', 'MiniMax-M4'].includes(scenario.expected) ? 16384 : 200);
         }
         const health = await invoke(app, 'get', filename === 'server-openclaw.js' ? '/health' : '/api/health');
         assert.equal(health.model, scenario.saved || 'MiniMax-M3.1-Flash');

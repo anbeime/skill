@@ -10,7 +10,7 @@ const MINIMAX_TEXT_MODEL_CONFIG = {
     input_capability: 'input-capability',
   },
   model_id: 'MiniMax-M3.1-Flash',
-  model_ids: ['MiniMax-M3.1-Flash', 'MiniMax-M3'],
+  model_ids: ['MiniMax-M3.1-Flash', 'MiniMax-M4', 'MiniMax-M3'],
   models: [
     {
       model_id: 'MiniMax-M3.1-Flash',
@@ -20,6 +20,21 @@ const MINIMAX_TEXT_MODEL_CONFIG = {
         input: 0.15,
         output: 0.60,
         cache_read: 0.015,
+        cache_write: null,
+      },
+      input_modalities: ['text', 'image', 'video'],
+      thinking: ['adaptive'],
+      reasoning_effort: ['low', 'medium', 'high', 'xhigh', 'max'],
+      default_reasoning_effort: 'max',
+    },
+    {
+      model_id: 'MiniMax-M4',
+      context_window: 1000000,
+      max_output_tokens: 262144,
+      pricing_usd_per_million_tokens: {
+        input: 0.8,
+        output: 3.1,
+        cache_read: 0.05,
         cache_write: null,
       },
       input_modalities: ['text', 'image', 'video'],
