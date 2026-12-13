@@ -350,7 +350,9 @@ Thanks to everyone who has contributed to this project:
 
 **CC BY-NC 4.0** (Attribution-NonCommercial 4.0) — for learning and research only; commercial use and redistribution are prohibited. See [LICENSE](LICENSE).
 
-> 💼 **Need commercial use?** Dual-track part two: [anbeime/skill-pro](https://github.com/anbeime/skill-pro) offers explicit commercial licenses (single skill / full library / team) with a public price ladder and custom services. For commercial use, go through the licensing repo — do not use this NC repo's assets directly.
+> 🩺 **Free health check first?** The Skill Asset Auditor is live on the WorkBuddy open platform: static scanning for duplicate and license risks, with free red/yellow/blue grading and a remediation summary. Search "Skill Asset Auditor" in WorkBuddy to use it.
+>
+> 💼 **Need per-finding evidence or a commercial license?** Dual-track part two: [anbeime/skill-pro](https://github.com/anbeime/skill-pro) handles batch audits, deep reports, and explicit commercial licenses (single skill / full library / team), with a price ladder and custom services. For commercial use, go through the licensing repo — do not use this NC repo's assets directly.
 
 ## 📝 Changelog
 
