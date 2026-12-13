@@ -385,7 +385,9 @@ python tools/skill_validator.py to-prompt skills/agent-team
 
 **CC BY-NC 4.0**（署名-非商业性使用 4.0 国际）—— 本仓库仅供学习与研究使用，禁止商业用途与再分发。详见 [LICENSE](LICENSE)。
 
-> 💼 **需要商用？** 双轨制第二轨：[anbeime/skill-pro](https://github.com/anbeime/skill-pro) 提供明确商用授权（单技能 / 全库 / 团队），含价格分层表与定制服务。商用请走授权仓，勿直接使用主仓 NC 资产。
+> 🩺 **先免费体检？** Skill 资产体检官已在 WorkBuddy 开放平台上架：静态扫描重复与许可证风险，免费出红黄蓝分级与整改摘要。搜索「Skill 资产体检官」即可用。
+>
+> 💼 **需要逐条整改证据或商用授权？** 双轨制第二轨：[anbeime/skill-pro](https://github.com/anbeime/skill-pro) 承接批量体检、深度报告与明确商用授权（单技能 / 全库 / 团队），含价格分层表与定制服务。商用请走授权仓，勿直接使用主仓 NC 资产。
 
 ## 📝 更新日志
 
