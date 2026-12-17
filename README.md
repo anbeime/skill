@@ -456,6 +456,24 @@ python tools/skill_validator.py to-prompt skills/agent-team
 
 > 提示：3D 滚动网页在元宝链接中标注了多个候选仓库，以上 3 个已据原文一并收录。
 
+## 🔥 B站盘点：2026 年 GitHub 十大「离谱」AI Skill（手动维护）
+
+> 本板块为手动维护，位于 AUTO-SYNC 标记段之外，机器人每日重写不会覆盖。
+> 来源：B站 @薛定谔船长《2026年GitHub十大「离谱」AI Skill！第一名33万星》[BV1CsCDzgEXC](https://www.bilibili.com/video/BV1CsCDzgEXC)（2026-12-14 发布）。星数/许可证经 GitHub API 实测（2026-12-17）。完整笔记见 [docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md](docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md)。
+
+| # | 项目 | 一句话 | GitHub 实测 ★ |
+|---|---|---|---|
+| 1 | [obra/superpowers](https://github.com/obra/superpowers) | 给 AI 装刹车：先想清楚再动手 | 339,410 |
+| 2 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | 代码/文档变成可查询知识图谱 | 161,918 |
+| 3 | [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | 原始人 Skill：剥掉废话省 token | 127,166 |
+| 4 | [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach) | 给 AI 装眼睛：读/搜社媒与视频站 | 121,571 |
+| 5 | [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | 给 AI 一整套视频制作工作室 | 89,164 |
+| 6 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 专业图解设计，54 种图解类型（已收录 `skills/diagram-design/`） | 82,597 |
+| 7 | [blader/humanizer](https://github.com/blader/humanizer) | 去 AI 味的写作 Skill | 81,645 |
+| 8 | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) | 给传统软件生成 CLI + Skill | 74,255 |
+| 9 | [alchaincyf/nuwa-skill](https://github.com/alchaincyf/nuwa-skill) | 女娲.skill：蒸馏名人思维 | 40,636 |
+| 10 | [titanwings/distilly](https://github.com/titanwings/distilly) | Distilly（原 同事.skill）：蒸馏一个人的经验 | 27,214 |
+
 <!-- AUTO-SYNC-SKILLS-START -->
 
 ## 📦 社区技能仓库聚合
