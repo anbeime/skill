@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "humanizer",
+  "repository": "https://github.com/blader/humanizer",
+  "ref": "main",
+  "commit": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+  "license": "MIT",
+  "starsAtVendor": 81645,
+  "sourceRank": 7,
+  "sourceVideo": "https://www.bilibili.com/video/BV1CsCDzgEXC",
+  "vendoredAt": "2026-12-17",
+  "notes": "Vendored from upstream tarball; skills/<id>/ mirrors the upstream repo root. Pruned before vendoring: .github/, tests/, benchmarks/, evals/, worked/, and media/binary assets (*.mp4,*.gif,*.png,*.jpg,*.avif,*.pdf,*.zip,*.exe,...). Upstream LICENSE kept. See docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md."
+}

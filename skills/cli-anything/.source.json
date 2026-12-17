@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "cli-anything",
+  "repository": "https://github.com/HKUDS/CLI-Anything",
+  "ref": "main",
+  "commit": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+  "license": "Apache-2.0",
+  "starsAtVendor": 74255,
+  "sourceRank": 8,
+  "sourceVideo": "https://www.bilibili.com/video/BV1CsCDzgEXC",
+  "vendoredAt": "2026-12-17",
+  "notes": "Vendored from upstream tarball; skills/<id>/ mirrors the upstream repo root. Pruned before vendoring: .github/, tests/, benchmarks/, evals/, worked/, and media/binary assets (*.mp4,*.gif,*.png,*.jpg,*.avif,*.pdf,*.zip,*.exe,...). Upstream LICENSE kept. See docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md."
+}

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "superpowers",
+  "repository": "https://github.com/obra/superpowers",
+  "ref": "main",
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "license": "MIT",
+  "starsAtVendor": 339410,
+  "sourceRank": 1,
+  "sourceVideo": "https://www.bilibili.com/video/BV1CsCDzgEXC",
+  "vendoredAt": "2026-12-17",
+  "notes": "Vendored from upstream tarball; skills/<id>/ mirrors the upstream repo root. Pruned before vendoring: .github/, tests/, benchmarks/, evals/, worked/, and media/binary assets (*.mp4,*.gif,*.png,*.jpg,*.avif,*.pdf,*.zip,*.exe,...). Upstream LICENSE kept. See docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md."
+}

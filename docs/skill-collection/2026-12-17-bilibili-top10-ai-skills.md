@@ -90,3 +90,23 @@
 2. 音频转写：`playurl` 取音频流 → ffmpeg 转 mp3 → faster-whisper small 转写；英文艺名口播误差较大（如 "OpenMunus"→OpenMontage、"CiDiAnson"→CLI-Anything），按星数+描述反查对齐。
 3. 仓库数据：`GET https://api.github.com/repos/{owner}/{repo}`（stargazers_count、forks_count、license.spdx_id、pushed_at）。
 4. 结构化数据：`data/bilibili-top10-ai-skills-2026.json`。
+
+## 仓内落地（vendoring）
+
+10 个项目中 `diagram-design` 仓内已有（`skills/diagram-design/`，2026-10 收录）。其余 9 个已 vendoring 至 `skills/`：
+
+| # | 仓内路径 | 上游 commit | License |
+|---|---|---|---|
+| 1 | `skills/superpowers/` | `522986dabe61` | MIT |
+| 2 | `skills/graphify/` | `08d047a1e1e3` | Apache-2.0 |
+| 3 | `skills/caveman/` | `c5fea1e0b4f1` | Apache-2.0 |
+| 4 | `skills/agent-reach/` | `3bf3f00078d3` | MIT |
+| 5 | `skills/openmontage/` | `ee02317c6c3e` | AGPL-3.0 |
+| 7 | `skills/humanizer/` | `a7d8ee075f06` | MIT |
+| 8 | `skills/cli-anything/` | `34f519533bc1` | Apache-2.0 |
+| 9 | `skills/nuwa-skill/` | `f6bd92f972c7` | MIT |
+| 10 | `skills/distilly/` | `0afc45c29c36` | MIT |
+
+- 每个目录保留上游 `LICENSE` 与 `.source.json`（repository / ref / commit / license / starsAtVendor / sourceRank / vendoredAt）。
+- 统一裁剪：`.github/`、`tests/`、`benchmarks/`、`evals/`、`worked/` 以及音视频/图片/二进制资产（`*.mp4 *.mov *.gif *.png *.jpg *.avif *.pdf *.zip *.exe *.bin ...`）。裁剪清单写在各 `.source.json` 的 `notes`。
+- 登记：`data/local_skills.json` 的 `categories.收录开源技能`（11→20）、`skill_details` 新增 9 条、`metadata.total_skills` 97→106。

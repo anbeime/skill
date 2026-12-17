@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "graphify",
+  "repository": "https://github.com/Graphify-Labs/graphify",
+  "ref": "v8",
+  "commit": "08d047a1e1e3f6fb7369e866bc8e335aeb48feb3",
+  "license": "Apache-2.0",
+  "starsAtVendor": 161918,
+  "sourceRank": 2,
+  "sourceVideo": "https://www.bilibili.com/video/BV1CsCDzgEXC",
+  "vendoredAt": "2026-12-17",
+  "notes": "Vendored from upstream tarball; skills/<id>/ mirrors the upstream repo root. Pruned before vendoring: .github/, tests/, benchmarks/, evals/, worked/, and media/binary assets (*.mp4,*.gif,*.png,*.jpg,*.avif,*.pdf,*.zip,*.exe,...). Upstream LICENSE kept. See docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md."
+}

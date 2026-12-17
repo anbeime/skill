@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "total_skills": 97,
+    "total_skills": 106,
     "core_skills": 26,
     "sub_skills": 30,
     "system_builtin": 6,
@@ -184,7 +184,7 @@
       ]
     },
     "收录开源技能": {
-      "count": 11,
+      "count": 20,
       "skills": [
         "archify",
         "diagram-design",
@@ -196,7 +196,16 @@
         "firecrawl",
         "autoclip",
         "CLI-Anything",
-        "minimind"
+        "minimind",
+        "superpowers",
+        "graphify",
+        "caveman",
+        "agent-reach",
+        "openmontage",
+        "humanizer",
+        "cli-anything",
+        "nuwa-skill",
+        "distilly"
       ]
     }
   },
@@ -810,6 +819,159 @@
         "静态分析"
       ],
       "demo": ""
+    },
+    "superpowers": {
+      "title_cn": "Superpowers",
+      "title_en": "Superpowers",
+      "description_cn": "Agentic 技能框架 + 软件开发方法论：头脑风暴、需求确认、拆解计划、分步执行、TDD、系统化调试与代码评审等子技能。",
+      "description_en": "An agentic skills framework & software development methodology: brainstorm, plan, execute, TDD, systematic debugging and code review.",
+      "author": "obra",
+      "repo": "https://github.com/obra/superpowers",
+      "license": "MIT",
+      "tags": [
+        "Agent",
+        "开发流程",
+        "TDD",
+        "方法论"
+      ],
+      "stars": 339410,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "graphify": {
+      "title_cn": "Graphify",
+      "title_en": "Graphify",
+      "description_cn": "把代码库、文档、SQL schema、配置与 PDF 转成可查询知识图谱的 Agent 技能与工具，减少反复翻文件的 token 消耗。",
+      "description_en": "Turn any codebase with its docs, SQL schemas, configs and PDFs into a queryable knowledge graph.",
+      "author": "Graphify-Labs",
+      "repo": "https://github.com/Graphify-Labs/graphify",
+      "license": "Apache-2.0",
+      "tags": [
+        "知识图谱",
+        "代码理解",
+        "Token 优化"
+      ],
+      "stars": 161918,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "caveman": {
+      "title_cn": "Caveman（原始人 Skill）",
+      "title_en": "Caveman",
+      "description_cn": "原始人说话 Skill：剥掉 AI 的礼貌语与修饰词，用最短的句子表达，省 token；含压缩与本地代理。",
+      "description_en": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, fewer tokens.",
+      "author": "JuliusBrussee",
+      "repo": "https://github.com/JuliusBrussee/caveman",
+      "license": "Apache-2.0",
+      "tags": [
+        "Token 优化",
+        "压缩",
+        "写作风格"
+      ],
+      "stars": 127166,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "agent-reach": {
+      "title_cn": "Agent-Reach",
+      "title_en": "Agent-Reach",
+      "description_cn": "给 AI 装眼睛：搜索/读取 Twitter/X、Reddit、YouTube、GitHub、B站、小红书等平台内容，无需付费 API。",
+      "description_en": "Give your AI agent eyes to see the entire internet: read & search Twitter, Reddit, YouTube, GitHub, Bilibili and more.",
+      "author": "Panniantong",
+      "repo": "https://github.com/Panniantong/Agent-Reach",
+      "license": "MIT",
+      "tags": [
+        "信息获取",
+        "社媒",
+        "搜索"
+      ],
+      "stars": 121571,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "openmontage": {
+      "title_cn": "OpenMontage",
+      "title_en": "OpenMontage",
+      "description_cn": "开源 AI 视频制作系统：调研、脚本、素材、画面、配音配乐、字幕到剪辑渲染的全流程流水线。",
+      "description_en": "Open-source AI video production system that turns a plain idea into a finished video with AI agents.",
+      "author": "OpenMontageInc",
+      "repo": "https://github.com/OpenMontageInc/OpenMontage",
+      "license": "AGPL-3.0",
+      "tags": [
+        "视频制作",
+        "Agent",
+        "开源"
+      ],
+      "stars": 89164,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "humanizer": {
+      "title_cn": "Humanizer（去 AI 味）",
+      "title_en": "Humanizer",
+      "description_cn": "去掉 AI 写作痕迹的 Agent Skill：基于 Wikipedia 的 AI 写作特征清单改写文本。",
+      "description_en": "Agent skill that removes signs of AI-generated writing from text.",
+      "author": "blader",
+      "repo": "https://github.com/blader/humanizer",
+      "license": "MIT",
+      "tags": [
+        "写作",
+        "去AI味"
+      ],
+      "stars": 81645,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "cli-anything": {
+      "title_cn": "CLI-Anything",
+      "title_en": "CLI-Anything",
+      "description_cn": "让所有软件 Agent-Native：为传统软件生成 CLI 与 Skill 的 CLI-Hub 工具集（香港大学 HKUDS 开源）。",
+      "description_en": "Making ALL software Agent-Native — CLI-Hub for agent-native command-line tools.",
+      "author": "HKUDS",
+      "repo": "https://github.com/HKUDS/CLI-Anything",
+      "license": "Apache-2.0",
+      "tags": [
+        "Agent",
+        "CLI",
+        "Agent-Native"
+      ],
+      "stars": 74255,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "nuwa-skill": {
+      "title_cn": "女娲.skill",
+      "title_en": "Nuwa Skill",
+      "description_cn": "女娲.skill：蒸馏任意人的思维方式——心智模型、决策启发式、表达 DNA。",
+      "description_en": "Distill how anyone thinks into reusable skills: mental models, decision heuristics, expression DNA.",
+      "author": "alchaincyf",
+      "repo": "https://github.com/alchaincyf/nuwa-skill",
+      "license": "MIT",
+      "tags": [
+        "思维蒸馏",
+        "人物",
+        "Skill"
+      ],
+      "stars": 40636,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "distilly": {
+      "title_cn": "Distilly（原 同事.skill）",
+      "title_en": "Distilly",
+      "description_cn": "Distilly（原 同事.skill）：把一个人的专业知识、工作流程、判断方式蒸馏成可复用的 Skill。",
+      "description_en": "Distilly — distill how they think into reusable Skills for any Agent or Bot. Formerly Colleague Skill.",
+      "author": "titanwings",
+      "repo": "https://github.com/titanwings/distilly",
+      "license": "MIT",
+      "tags": [
+        "同事",
+        "蒸馏",
+        "Skill"
+      ],
+      "stars": 27214,
+      "collected_date": "2026-12-17",
+      "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
     }
   },
   "update_log": [
@@ -893,6 +1055,16 @@
       "version": "auto-sync",
       "changes": [
         "前端/README 同步：技能总数 96 → 97（合并 data/ 与 public/ 分叉）"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "v3.1",
+      "changes": [
+        "新增 9 个开源技能 vendoring 至 skills/：superpowers、graphify、caveman、agent-reach、openmontage、humanizer、cli-anything、nuwa-skill、distilly（B站 BV1CsCDzgEXC 十大 AI Skill 盘点，GitHub API 核实）",
+        "收录开源技能分类 11 → 20；metadata.total_skills 97 → 106；新增 9 条 skill_details",
+        "每个仓库保留上游 LICENSE 与 .source.json（commit/ref/license/stars 溯源）；已裁剪 .github/ tests/ benchmarks/ evals/ worked/ 与音视频图片等二进制资产",
+        "第 6 名 diagram-design 仓内已有 skills/diagram-design/，不重复收录"
       ]
     }
   ]

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "nuwa-skill",
+  "repository": "https://github.com/alchaincyf/nuwa-skill",
+  "ref": "main",
+  "commit": "f6bd92f972c79cf40b967551170be16c8b2b0e51",
+  "license": "MIT",
+  "starsAtVendor": 40636,
+  "sourceRank": 9,
+  "sourceVideo": "https://www.bilibili.com/video/BV1CsCDzgEXC",
+  "vendoredAt": "2026-12-17",
+  "notes": "Vendored from upstream tarball; skills/<id>/ mirrors the upstream repo root. Pruned before vendoring: .github/, tests/, benchmarks/, evals/, worked/, and media/binary assets (*.mp4,*.gif,*.png,*.jpg,*.avif,*.pdf,*.zip,*.exe,...). Upstream LICENSE kept. See docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md."
+}

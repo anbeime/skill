@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-reach",
+  "repository": "https://github.com/Panniantong/Agent-Reach",
+  "ref": "main",
+  "commit": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+  "license": "MIT",
+  "starsAtVendor": 121571,
+  "sourceRank": 4,
+  "sourceVideo": "https://www.bilibili.com/video/BV1CsCDzgEXC",
+  "vendoredAt": "2026-12-17",
+  "notes": "Vendored from upstream tarball; skills/<id>/ mirrors the upstream repo root. Pruned before vendoring: .github/, tests/, benchmarks/, evals/, worked/, and media/binary assets (*.mp4,*.gif,*.png,*.jpg,*.avif,*.pdf,*.zip,*.exe,...). Upstream LICENSE kept. See docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md."
+}

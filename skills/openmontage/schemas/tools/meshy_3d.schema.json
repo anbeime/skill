@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "openmontage/tools/meshy_3d",
+  "title": "Meshy 3D Generation Input",
+  "type": "object",
+  "required": ["operation", "output_path"],
+  "properties": {
+    "operation": {"type": "string", "enum": ["text_to_3d", "image_to_3d", "multi_image_to_3d"]},
+    "prompt": {"type": "string", "minLength": 3, "maxLength": 800},
+    "image_url": {"type": "string"},
+    "image_path": {"type": "string"},
+    "image_urls": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 4},
+    "image_paths": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 4},
+    "output_path": {"type": "string"},
+    "ai_model": {"type": "string", "enum": ["latest", "meshy-7.1", "meshy-6", "meshy-6-lite"]},
+    "texture": {"type": "boolean"},
+    "texture_model": {"type": "string", "enum": ["meshy-7", "meshy-n1", "meshy-6-lite"]},
+    "enable_pbr": {"type": "boolean"},
+    "texture_prompt": {"type": "string", "maxLength": 800},
+    "should_remesh": {"type": "boolean"},
+    "topology": {"type": "string", "enum": ["triangle", "quad"]},
+    "target_polycount": {"type": "integer", "minimum": 100, "maximum": 300000},
+    "poll_timeout_seconds": {"type": "integer", "minimum": 30, "maximum": 1800}
+  },
+  "additionalProperties": false
+}

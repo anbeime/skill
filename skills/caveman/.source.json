@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "caveman",
+  "repository": "https://github.com/JuliusBrussee/caveman",
+  "ref": "main",
+  "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+  "license": "Apache-2.0",
+  "starsAtVendor": 127166,
+  "sourceRank": 3,
+  "sourceVideo": "https://www.bilibili.com/video/BV1CsCDzgEXC",
+  "vendoredAt": "2026-12-17",
+  "notes": "Vendored from upstream tarball; skills/<id>/ mirrors the upstream repo root. Pruned before vendoring: .github/, tests/, benchmarks/, evals/, worked/, and media/binary assets (*.mp4,*.gif,*.png,*.jpg,*.avif,*.pdf,*.zip,*.exe,...). Upstream LICENSE kept. See docs/skill-collection/2026-12-17-bilibili-top10-ai-skills.md."
+}

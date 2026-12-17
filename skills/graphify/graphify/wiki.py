@@ -1,0 +1,475 @@
+# Wiki export - Wikipedia-style markdown articles from the knowledge graph
+# Generates an agent-crawlable wiki: index.md + one article per community + god node articles
+from __future__ import annotations
+from collections import Counter
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+import re
+import networkx as nx
+
+from graphify.paths import stem_filename_budget, write_text_atomic_if_changed
+
+# Room _unique_slug needs for the collision suffix ("_2" … "_9999") it appends
+# after _safe_filename has already capped the slug. The suffix is technically
+# unbounded, but 5 chars ("_" + 4 digits) covers ~10k identical stems, far past
+# anything real; sizing it to 3 digits let a 1000th collision overrun MAX_PATH.
+_SLUG_SUFFIX_RESERVE = 5
+
+# Characters a slug may not contain, because the article's LINK and its ON-DISK
+# NAME have to be the same string (#2597). Anything left here must be legal,
+# unescaped, in a CommonMark link destination:
+#   < > : " / \ | ? *   Windows-reserved in filenames (pre-existing set)
+#   ( )                 parentheses delimit/nest a link destination
+#   #                   starts a fragment, so `a#b.md` resolves to the file `a`
+#   %                   reads as the start of a percent-escape
+#   control chars       forbidden in a link destination, hostile in a filename
+#
+# Non-ASCII is deliberately NOT stripped. It is legal raw in a link destination
+# and resolves fine on every filesystem graphify targets; stripping it would
+# reduce a CJK, Cyrillic or accented wiki to a wall of underscores.
+_UNSAFE_SLUG_CHARS = re.compile(r'[<>:"/\\|?*#%\x00-\x1f\x7f]')
+
+
+# The navigation footer always links the catalog by its fixed filename.
+_INDEX_LINK = "[index](index.md)"
+
+
+def _safe_filename(name: str, limit: int = 200) -> str:
+    """Make a label safe for use as a filename across platforms AND as a
+    markdown link destination.
+
+    Substitutes characters that Windows reserves in filenames
+    (< > : " / \\ | ? *) plus the ones that would make the emitted link stop
+    matching the file on disk, and strips trailing dots/spaces, also reserved.
+    Falls back to 'unnamed' for empty results and caps length at ``limit``
+    UTF-8 bytes (default 200) to stay well under common filesystem limits;
+    ``to_wiki`` lowers ``limit`` when the wiki directory leaves less than that
+    inside Windows' MAX_PATH window (#2655) or the filesystem reports a smaller
+    NAME_MAX. Bytes, like ``_cap_filename``, because NAME_MAX counts bytes and a
+    CJK character is three of them; a byte-capped slug also meets the Windows
+    character budget, since a string's UTF-8 length is never below its length.
+
+    Parentheses are DROPPED rather than substituted: every callable node is
+    labelled ``foo()``, and substituting would leave a trailing ``foo__`` on
+    each of them — and would mangle Python dunders (``__init__()`` ->
+    ``_init_``) if the resulting runs were then collapsed. Dropping keeps
+    ``__init__`` intact. Two labels that collapse to one slug are still
+    separated by ``_unique_slug``.
+    """
+    s = name.replace("/", "-").replace(" ", "_").replace(":", "-")
+    s = s.replace("(", "").replace(")", "")
+    s = _UNSAFE_SLUG_CHARS.sub('_', s)
+    s = s.strip('. ')
+    if not s:
+        return 'unnamed'
+    # "ignore" drops a character split by the cut.
+    return s.encode("utf-8")[:limit].decode("utf-8", "ignore") or "_"
+
+
+def _md_link_to(label: str, slug: str | None) -> str:
+    """Link to the exact on-disk filename (#2597), or render plain text."""
+    text = label.replace("[", r"\[").replace("]", r"\]")
+    if slug is None:
+        return text
+    return f"[{text}]({slug}.md)"
+
+
+def _incident_edges(
+    G: nx.Graph, nodes: Iterable[str],
+) -> Iterator[tuple[str, str, dict]]:
+    """Yield each incident edge once, including reciprocal and parallel edges."""
+    nodes = list(nodes)
+    selected = set(nodes)
+    yield from G.edges(nodes, data=True)
+    if isinstance(G, nx.DiGraph):
+        # Edges with both endpoints selected were already in the outgoing view.
+        for source, target, data in G.in_edges(nodes, data=True):
+            if source not in selected:
+                yield source, target, data
+
+
+def _community_article(
+    G: nx.Graph,
+    cid: int,
+    nodes: list[str],
+    label: str,
+    labels: dict[int, str],
+    cohesion: float | None,
+    node_community: dict[str, int] | None = None,
+    community_slugs: dict[int, str] | None = None,
+) -> str:
+    community_slugs = community_slugs or {}
+    top_nodes = sorted(nodes, key=lambda n: G.degree(n), reverse=True)[:25]
+    selected = set(nodes)
+    cross_counts: Counter[int] = Counter()
+    conf_counts: Counter[str] = Counter()
+    communities = node_community or {}
+    for source, target, data in _incident_edges(G, nodes):
+        conf_counts[data.get("confidence", "EXTRACTED")] += 1
+        neighbor = target if source in selected else source
+        ncid = communities.get(neighbor)
+        if ncid is not None and ncid != cid:
+            cross_counts[ncid] += 1
+    cross = sorted(cross_counts.items(), key=lambda item: -item[1])
+    total_edges = sum(conf_counts.values()) or 1
+
+    sources = sorted({G.nodes[n].get("source_file") or "" for n in nodes} - {""})
+
+    lines: list[str] = []
+    lines += [f"# {label}", ""]
+
+    meta_parts = [f"{len(nodes)} nodes"]
+    if cohesion is not None:
+        meta_parts.append(f"cohesion {cohesion:.2f}")
+    lines += [f"> {' · '.join(meta_parts)}", ""]
+
+    lines += ["## Key Concepts", ""]
+    for nid in top_nodes:
+        d = G.nodes[nid]
+        node_label = d.get("label", nid)
+        src = d.get("source_file", "")
+        degree = G.degree(nid)
+        src_str = f" — `{src}`" if src else ""
+        lines.append(f"- **{node_label}** ({degree} connections){src_str}")
+    remaining = len(nodes) - len(top_nodes)
+    if remaining > 0:
+        lines.append(f"- *... and {remaining} more nodes in this community*")
+    lines.append("")
+
+    lines += ["## Relationships", ""]
+    if cross:
+        for other_cid, count in cross[:12]:
+            other_label = labels.get(other_cid, f"Community {other_cid}")
+            link = _md_link_to(other_label, community_slugs.get(other_cid))
+            lines.append(f"- {link} ({count} shared connections)")
+    else:
+        lines.append("- No strong cross-community connections detected")
+    lines.append("")
+
+    if sources:
+        lines += ["## Source Files", ""]
+        for src in sources[:20]:
+            lines.append(f"- `{src}`")
+        lines.append("")
+
+    lines += ["## Audit Trail", ""]
+    for conf in ("EXTRACTED", "INFERRED", "AMBIGUOUS"):
+        n = conf_counts.get(conf, 0)
+        pct = round(n / total_edges * 100)
+        lines.append(f"- {conf}: {n} ({pct}%)")
+    lines.append("")
+
+    lines += ["---", "", f"*Part of the graphify knowledge wiki. See {_INDEX_LINK} to navigate.*"]
+    return "\n".join(lines)
+
+
+def _god_node_article(
+    G: nx.Graph,
+    nid: str,
+    labels: dict[int, str],
+    node_community: dict[str, int] | None = None,
+    community_slugs: dict[int, str] | None = None,
+    god_slugs: dict[str, str] | None = None,
+) -> str:
+    community_slugs = community_slugs or {}
+    god_slugs = god_slugs or {}
+    d = G.nodes[nid]
+    node_label = d.get("label", nid)
+    src = d.get("source_file", "")
+    cid = (node_community or {}).get(nid)
+    community_name = labels.get(cid, f"Community {cid}") if cid is not None else None
+
+    lines: list[str] = []
+    lines += [f"# {node_label}", ""]
+    lines += [f"> God node · {G.degree(nid)} connections · `{src}`", ""]
+
+    if cid is not None and community_name:
+        lines += [f"**Community:** {_md_link_to(community_name, community_slugs.get(cid))}", ""]
+
+    # Group neighbors by relation type
+    by_relation: dict[str, list[str]] = {}
+    directed = isinstance(G, nx.DiGraph)
+    connections = (
+        (target if source == nid else source, source != nid, data)
+        for source, target, data in _incident_edges(G, [nid])
+    )
+    for neighbor, incoming, ed in sorted(
+        connections, key=lambda item: G.degree(item[0]), reverse=True
+    ):
+        neighbor_label = G.nodes[neighbor].get("label", neighbor)
+        rel = ed.get("relation", "related")
+        conf = ed.get("confidence", "")
+        conf_str = f" `{conf}`" if conf else ""
+        # On a directed graph an incident edge can point either way. Mark the
+        # ones where this node is the target, so a directional relation like
+        # `calls` is not read backwards: an unmarked entry is outgoing (this
+        # node -> neighbor), an `(incoming)` entry is neighbor -> this node
+        # (#5369 follow-up).
+        dir_str = " _(incoming)_" if directed and incoming else ""
+        by_relation.setdefault(rel, []).append(
+            f"{_md_link_to(neighbor_label, god_slugs.get(neighbor))}{conf_str}{dir_str}"
+        )
+
+    lines += ["## Connections by Relation", ""]
+    for rel, targets in sorted(by_relation.items()):
+        lines.append(f"### {rel}")
+        for t in targets[:20]:
+            lines.append(f"- {t}")
+        # The cap keeps god-node articles readable, but silently dropping the
+        # tail made the body disagree with the header's degree count with
+        # nothing telling the reader anything was cut (#3127). Entries are
+        # degree-sorted, so what is hidden is the low-degree tail.
+        if len(targets) > 20:
+            lines.append(
+                f"- *…and {len(targets) - 20} more `{rel}` "
+                f"connection(s) not listed (lowest-degree first to go)*"
+            )
+        lines.append("")
+
+    lines += ["---", "", f"*Part of the graphify knowledge wiki. See {_INDEX_LINK} to navigate.*"]
+    return "\n".join(lines)
+
+
+def _index_md(
+    communities: dict[int, list[str]],
+    labels: dict[int, str],
+    god_nodes_data: list[dict],
+    total_nodes: int,
+    total_edges: int,
+    community_slugs: dict[int, str],
+    god_articles: list[tuple[str, str]],
+) -> str:
+    """Render index.md.
+
+    Takes the exact slugs for community IDs and god-node IDs.
+    Two communities, or two god nodes, can share a label while owning separate
+    files, and a label lookup cannot tell them apart: it points every row at
+    whichever was registered first and orphans the rest (#3032/#3033).
+    """
+    # A node with no article of its own is absent here, so it renders as plain
+    # text rather than linking to a same-labelled article that isn't it.
+    god_slugs = dict(god_articles)
+    lines: list[str] = [
+        "# Knowledge Graph Index",
+        "",
+        "> Auto-generated by graphify. Start here — read community articles for context, then drill into god nodes for detail.",
+        "",
+        f"**{total_nodes} nodes · {total_edges} edges · {len(communities)} communities**",
+        "",
+        "---",
+        "",
+        "## Communities",
+        "(sorted by size, largest first)",
+        "",
+    ]
+
+    for cid, nodes in sorted(communities.items(), key=lambda x: -len(x[1])):
+        label = labels.get(cid, f"Community {cid}")
+        slug = community_slugs.get(cid)
+        lines.append(f"- {_md_link_to(label, slug)} — {len(nodes)} nodes")
+    lines.append("")
+
+    if god_nodes_data:
+        lines += ["## God Nodes", "(most connected concepts — the load-bearing abstractions)", ""]
+        for node in god_nodes_data:
+            slug = god_slugs.get(node.get("id"))
+            lines.append(f"- {_md_link_to(node['label'], slug)} — {node['degree']} connections")
+        lines.append("")
+
+    lines += [
+        "---",
+        "",
+        "*Generated by [graphify](https://github.com/Graphify-Labs/graphify)*",
+    ]
+    return "\n".join(lines)
+
+
+def to_wiki(
+    G: nx.Graph,
+    communities: dict[int, list[str]],
+    output_dir: str | Path,
+    community_labels: dict[int, str] | None = None,
+    cohesion: dict[int, float] | None = None,
+    god_nodes_data: list[dict] | None = None,
+) -> int:
+    """Generate a Wikipedia-style wiki from the graph.
+
+    Writes:
+      - index.md            — agent entry point, catalog of all articles
+      - <CommunityName>.md  — one article per community
+      - <GodNodeLabel>.md   — one article per god node
+
+    Returns the number of articles written (excluding index.md).
+    """
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    if not communities:
+        raise ValueError(
+            "communities dict is empty — refusing to clear wiki/. "
+            "Run `graphify extract .` or `graphify cluster-only .` first."
+        )
+
+    # Filter stale node IDs that exist in communities but not in G.
+    # Analysis JSON can drift from the graph after dedup / re-extract / update.
+    # NetworkX 3.x returns DegreeView({}) for missing nodes instead of raising,
+    # which crashes sorted() with TypeError; G.neighbors()/G.nodes[] also raise.
+    import sys as _sys
+    _g_nodes = set(G.nodes)
+    _orig_total = sum(len(ns) for ns in communities.values())
+    communities = {cid: [n for n in nodes if n in _g_nodes] for cid, nodes in communities.items()}
+    communities = {cid: nodes for cid, nodes in communities.items() if nodes}
+    _kept_total = sum(len(ns) for ns in communities.values())
+    if _kept_total < _orig_total:
+        print(
+            f"wiki: dropped {_orig_total - _kept_total} stale node ID(s) not in graph "
+            f"({len(communities)} communities remaining)",
+            file=_sys.stderr,
+        )
+
+    if not communities:
+        raise ValueError(
+            "all community node IDs are stale — none exist in the graph. "
+            "Re-run `graphify extract .` to regenerate .graphify_analysis.json."
+        )
+
+    # Orphans (from LLM-generated community labels that drift across runs, e.g.
+    # "AutoAgent Skills" → "AutoAgent Methodology") are swept at the END of the
+    # run, once the produced set is known — not by an up-front unlink of every
+    # *.md. Unlinking first forced a full rewrite of the identical page set on
+    # every export (an export re-runs on any graph.json change: tens of thousands
+    # of unchanged pages, disk + inotify + re-index churn, #3060) and opened a
+    # window where a reader saw an empty wiki/ mid-export. to_wiki() still owns
+    # wiki/ entirely, so anything it did not produce this run is still removed.
+    produced: set[str] = set()
+
+    labels = community_labels or {cid: f"Community {cid}" for cid in communities}
+    cohesion = cohesion or {}
+    god_nodes_data = god_nodes_data or []
+
+    # Build node->community lookup once; node attrs never carry community (it lives in
+    # the communities dict), so community and god-node articles need this.
+    node_community: dict[str, int] = {n: cid for cid, nodes in communities.items() for n in nodes}
+
+    count = 0
+    # "index" is reserved for the catalog written below: an article slugged
+    # "index" (a community named after an `index()` hub, an `Index` god node on a
+    # case-insensitive filesystem) would otherwise be overwritten by index.md.
+    used_slugs: set[str] = {"index"}
+
+    # Articles are capped against THIS wiki directory, not just NAME_MAX: on
+    # Windows a 200-char slug under an ordinary graphify-out/wiki/ overruns
+    # MAX_PATH and write_text raises FileNotFoundError partway through the
+    # export (#2655). On POSIX it only tightens where the wiki's filesystem has
+    # a NAME_MAX below 255 (#2109).
+    _slug_limit = stem_filename_budget(out, reserve=_SLUG_SUFFIX_RESERVE)
+
+    def _unique_slug(base: str) -> str:
+        # Fold with casefold(), the SAME rule the orphan sweep below indexes
+        # produced filenames with - not lower(). Two labels differing only by
+        # case (e.g. "Parser" vs "parser") resolve to one path on case-insensitive
+        # filesystems (macOS/APFS, Windows/NTFS), so they must dedup against each
+        # other while still emitting the original-case filename. lower() is not
+        # enough for Unicode: "Straße".lower() != "STRASSE".lower(), yet both
+        # casefold to "strasse", so both slugs were allocated and the sweep's
+        # folded map kept one and unlinked the other current article (#5087).
+        # Same fold on both sides keeps every produced name distinct here, so a
+        # name the sweep sees is always one it produced.
+        slug = base
+        n = 2
+        while slug.casefold() in used_slugs:
+            slug = f"{base}_{n}"
+            n += 1
+        used_slugs.add(slug.casefold())
+        return slug
+
+    # First pass: assign every article its slug before rendering any body, so the
+    # bodies can link to one another. A link's target is the on-disk filename (the
+    # slug), which differs from the label — _safe_filename turns spaces into
+    # underscores and substitutes reserved chars, and a slug may pick up a numeric
+    # suffix from collision dedup — so the final slug must be known up front.
+    community_slugs: dict[int, str] = {}
+    for cid in communities:
+        label = labels.get(cid, f"Community {cid}")
+        slug = _unique_slug(_safe_filename(label, _slug_limit))
+        community_slugs[cid] = slug
+
+    god_articles: list[tuple[str, str]] = []  # (node_id, slug)
+    for node_data in god_nodes_data:
+        nid = node_data.get("id")
+        if nid and nid in G:
+            slug = _unique_slug(_safe_filename(node_data['label'], _slug_limit))
+            god_articles.append((nid, slug))
+
+    # Resolve body links by community and node ID, since labels can repeat.
+    god_slugs = dict(god_articles)
+    for cid, nodes in communities.items():
+        label = labels.get(cid, f"Community {cid}")
+        article = _community_article(
+            G, cid, nodes, label, labels, cohesion.get(cid), node_community, community_slugs,
+        )
+        fname = f"{community_slugs[cid]}.md"
+        write_text_atomic_if_changed(out / fname, article)
+        produced.add(fname)
+        count += 1
+
+    for nid, slug in god_articles:
+        article = _god_node_article(G, nid, labels, node_community, community_slugs, god_slugs)
+        fname = f"{slug}.md"
+        write_text_atomic_if_changed(out / fname, article)
+        produced.add(fname)
+        count += 1
+
+    # Index
+    write_text_atomic_if_changed(
+        out / "index.md",
+        _index_md(
+            communities, labels, god_nodes_data,
+            G.number_of_nodes(), G.number_of_edges(),
+            community_slugs, god_articles,
+        ),
+    )
+    produced.add("index.md")
+
+    # Sweep orphans: remove only the *.md this run did not produce, so a relabelled
+    # community's stale page is still cleaned up without rewriting the survivors.
+    #
+    # Compare folded names, and rename a case-only change before judging it. On a
+    # case-preserving, case-insensitive filesystem (APFS, NTFS) an existing entry
+    # keeps its old case, so `write_text_atomic_if_changed(out / "Groups.md")`
+    # rewrites the contents of `groups.md` without renaming it. The exact-name
+    # check then saw `"groups.md" not in {"Groups.md"}`, unlinked the file this run
+    # had just written, and left `index.md` pointing at `Groups.md` with nothing
+    # behind it (#4508).
+    #
+    # _unique_slug dedups on casefold(), so this map is one-to-one. sorted()
+    # keeps the survivor deterministic (not set-iteration order) if it ever is not.
+    produced_by_fold = {name.casefold(): name for name in sorted(produced)}
+    for old_article in out.glob("*.md"):
+        # Never delete a file this run produced. The fold map is one-to-one only
+        # because _unique_slug dedups on casefold(); this exact-name check keeps
+        # that promise even if a future slug rule drifts from the fold rule again
+        # (#5087: two current Unicode labels, only one fold key, one article lost).
+        if old_article.name in produced:
+            continue
+        wanted = produced_by_fold.get(old_article.name.casefold())
+        if wanted is None:
+            old_article.unlink()
+        elif old_article.name != wanted:
+            # Case-only relabel. On a case-SENSITIVE filesystem (ext4, most Linux
+            # CI and production hosts) this run already wrote the correct content
+            # to `out / wanted` as a DISTINCT file, so the lower-case `old_article`
+            # is just a stale twin: unlink it, never rename it over the fresh file
+            # (doing so would silently restore the stale body). Only on a
+            # case-INSENSITIVE filesystem (APFS, NTFS) are the two the same inode,
+            # where a two-step rename through a temporary name is needed to make
+            # the new case reach disk so the index.md link resolves.
+            target = out / wanted
+            if target.exists() and not target.samefile(old_article):
+                old_article.unlink()
+            else:
+                temp = out / f".{wanted}.case-tmp"
+                old_article.rename(temp)
+                temp.rename(target)
+
+    return count
