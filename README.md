@@ -17634,7 +17634,7 @@ python tools/skill_validator.py to-prompt skills/agent-team
 <!-- clawhub-sync-start -->
 ## ClawHub (Skill Registry)
 
-Latest commit: `2319080`
+Latest commit: `2151dc3`
 
 ### Packages
 
