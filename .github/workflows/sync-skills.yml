@@ -14,6 +14,12 @@ on:
           - 'true'
           - 'false'
 
+# 与 sync_clawhub.yml 共享同一并发组：两个定时任务都在 0 2 * * * 触发且都会写
+# README.md 并推送 main，串行化可避免 non-fast-forward 失败与互相覆盖。
+concurrency:
+  group: skill-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -61,16 +67,23 @@ jobs:
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
           git add SKILL_SOURCES.json README.md README_EN.md public/data/skills.json data/local_skills.json public/data/local_skills.json
+          if git diff --cached --quiet; then
+            echo "ℹ️ No staged changes to commit"
+            exit 0
+          fi
           git commit -m "🔄 Auto-sync: Update skill sources from upstream [$(date +%Y-%m-%d)]" \
             -m "- sync_frontend.py: merge + dedupe local skills -> local_skills.json (x2) + README local section" \
             -m "- sync_skills.py: refresh SKILL_SOURCES.json + README.md" \
             -m "- sync_skills_to_search.py: refresh public/data/skills.json (trending-only, no curated pollution)"
-          git push
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin HEAD:"$GITHUB_REF_NAME"
 
       - name: Summary
         run: |
           echo "## 📊 Sync Summary" >> $GITHUB_STEP_SUMMARY
-          if [ "${{ steps.check_changes.outputs.has_changes }}" == "true" ]; then
+          if [ "${{ github.event.inputs.dry_run }}" == "true" ]; then
+            echo "🧪 Dry-run 模式：按设计未提交任何更改" >> $GITHUB_STEP_SUMMARY
+          elif [ "${{ steps.check_changes.outputs.has_changes }}" == "true" ]; then
             echo "✅ Changes detected and committed" >> $GITHUB_STEP_SUMMARY
           else
             echo "ℹ️ No changes detected" >> $GITHUB_STEP_SUMMARY
