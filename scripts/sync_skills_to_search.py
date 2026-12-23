@@ -61,13 +61,19 @@ SOURCE_CATEGORY_HINTS = {
 MANUAL_DESCRIPTIONS = {
     "s1dashu/ip-as-logo-skill": "IP as Logo：把产品 prompt 变成 6 张公司级 IP 吉祥物（3 左下 / 3 右下、三色语义、动物优先）。支持 Codex / Coze / Doubao / YouMind / Manus / Gemini Apps / Replit Agent。",
     "img2threejs/img2threejs": "image-to-threejs：把参考图按代码重构为 Three.js 模型（代码-only、不下载 mesh），v1.5.2，Apache-2.0。14 个开源 demo（CS2 / Pikachu / BMX 等），含 forge/ Python 工具链。",
-    "ZzzLc0405/photo-abstract-editorial": "photo-abstract-editorial：把一张照片做成「原图 + 抽象记忆面板 + 诗意英文标题」的竖版杂志式编辑作品。CC BY-NC-SA 4.0（仅个人 / 教育 / 非商业）。",
+    # 注意：ZzzLc0405/photo-abstract-editorial 因上游 CC BY-NC-SA 4.0 与本仓
+    # 分发定位冲突已下架（见 THIRD_PARTY_LICENSES.md / #50），不要重新加入种子。
     "firecrawl/anydoc": "anydoc：Rust 库把 Word / PPT / Excel / OpenDocument / RTF / EPUB / CSV / PDF 转成 GitHub-Flavored Markdown，毫秒级；Node.js / Python / WASM 三端绑定；浏览器内 WASM 不出网。",
     "VoltAgent/awesome-design-md": "awesome-design-md：73 个真实网站 DESIGN.md 提取（Claude / Cursor / Vercel / Stripe / Apple / Tesla / Ferrari ...），让 AI 编码 agent 读 DESIGN.md 后生成风格一致的高质量 UI。",
 }
 
 # 旧 TRENDING 集合（仅用于离线降级与兼容，不再是数据真源）
 TRENDING = set(MANUAL_DESCRIPTIONS.keys())
+
+# 已下架且不得通过任何路径（含离线降级）重新进入前端索引的技能
+REMOVED_REPOS = {
+    "ZzzLc0405/photo-abstract-editorial",  # CC BY-NC-SA 4.0，与本仓分发定位冲突
+}
 
 # GitHub Search API：用于真实抓取「热门 / 趋势」agent 技能仓库
 GITHUB_API = "https://api.github.com/search/repositories"
@@ -290,22 +296,23 @@ def sync_trending(dry_run: bool, enable_github: bool = True) -> dict:
     保留既有 curated 列表（非 trending 条目原样保留），只重写 trending 段，避免污染。
     """
     target = load_target()
-    existing = target.get("skills", [])
-
-    # 仅保留「非榜单」条目（旧 trending 段会被整体重写，避免过期残留）
-    preserved = [
-        s for s in existing
-        if not s.get("trending")
-        and s.get("source") != "github-trending"
-        and s["name"] not in TRENDING
-        and not str(s.get("source", "")).startswith("anbeime/skill (D-25 trending")
-    ]
-    by_name = {s["name"]: s for s in preserved}
+    # 始终剔除已下架技能，防止历史离线产物残留或回潮
+    existing = [s for s in target.get("skills", []) if s.get("name") not in REMOVED_REPOS]
 
     added = updated = 0
     gh = fetch_github_trending() if enable_github else None
 
     if gh:
+        # 在线抓取成功：仅保留「非榜单」条目，用最新在线结果整体重写 trending 段，
+        # 避免过期榜单残留。
+        preserved = [
+            s for s in existing
+            if not s.get("trending")
+            and s.get("source") != "github-trending"
+            and s["name"] not in TRENDING
+            and not str(s.get("source", "")).startswith("anbeime/skill (D-25 trending")
+        ]
+        by_name = {s["name"]: s for s in preserved}
         for e in gh:
             fn = e["name"]
             if fn in MANUAL_DESCRIPTIONS:
@@ -318,27 +325,28 @@ def sync_trending(dry_run: bool, enable_github: bool = True) -> dict:
                 added += 1
         print("[OK github-trending] fetched=%d added=%d updated=%d" % (len(gh), added, updated))
     else:
-        # 离线降级：仅用 MANUAL 种子
+        # 离线降级：保留既有榜单，仅补齐缺失的 MANUAL 种子。
+        # 不再清空已有 trending 条目，避免 GitHub API 偶发限流把前端热门榜打残。
+        by_name = {s["name"]: s for s in existing}
         sources = load_sources()
         src_repos = sources.get("sources", {})
         for tid in TRENDING:
-            meta = src_repos.get(tid)
-            source_key = meta.get("upstream_source") if meta else "anbeime/skill D-25 trending"
             if tid in by_name:
                 by_name[tid]["trending"] = True
-                by_name[tid]["source"] = "github-trending (offline-cache)"
-                updated += 1
-            else:
-                e = build_skill_entry(tid, source_key or "anbeime/skill D-25 trending")
-                e["trending"] = True
-                e["source"] = "github-trending (offline-cache)"
-                by_name[tid] = e
-                added += 1
-        print("[WARN offline] GitHub API 不可用，回退到 MANUAL_DESCRIPTIONS 种子（共 %d）" % len(TRENDING))
+                continue
+            meta = src_repos.get(tid)
+            source_key = meta.get("upstream_source") if meta else "anbeime/skill D-25 trending"
+            e = build_skill_entry(tid, source_key or "anbeime/skill D-25 trending")
+            e["trending"] = True
+            e["source"] = "github-trending (offline-cache)"
+            by_name[tid] = e
+            added += 1
+        print("[WARN offline] GitHub API 不可用，保留既有榜单并补齐 MANUAL 种子（共 %d，新增 %d）" % (len(TRENDING), added))
 
     if dry_run:
         return {"total": len(by_name), "added": added, "updated": updated}
-    total = write_target(list(by_name.values()), trending_names=set(by_name.keys()) if gh else TRENDING)
+    trending_names = {s["name"] for s in by_name.values() if s.get("trending")} | TRENDING
+    total = write_target(list(by_name.values()), trending_names=trending_names)
     print("[OK trending-mode] total=" + str(total))
     return {"total": total, "added": added, "updated": updated}
 
