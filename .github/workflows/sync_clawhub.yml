@@ -14,6 +14,12 @@ on:
           - "true"
           - "false"
 
+# 与 sync-skills.yml 共享同一并发组：两者均在 0 2 * * * 触发并写 README.md，
+# 串行化以避免推送竞态与 README 内容互相覆盖。
+concurrency:
+  group: skill-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -57,7 +63,9 @@ jobs:
       - name: Summary
         run: |
           echo "## ClawHub Sync Summary" >> $GITHUB_STEP_SUMMARY
-          if [ "${{ steps.check_changes.outputs.has_changes }}" == "true" ]; then
+          if [ "${{ github.event.inputs.dry_run }}" == "true" ]; then
+            echo "🧪 Dry-run 模式：按设计未提交任何更改" >> $GITHUB_STEP_SUMMARY
+          elif [ "${{ steps.check_changes.outputs.has_changes }}" == "true" ]; then
             echo "✅ ClawHub info updated in README" >> $GITHUB_STEP_SUMMARY
           else
             echo "ℹ️ No changes detected (clawhub may be up to date)" >> $GITHUB_STEP_SUMMARY
