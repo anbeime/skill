@@ -1,0 +1,30 @@
+{
+  "name": "logbrew-debug-production",
+  "version": "0.3.8",
+  "description": "Debug production errors, stack traces, logs, and traces from LogBrew through the hosted MCP server or CLI, or from pasted failure evidence.",
+  "author": "LogBrew",
+  "source": "https://github.com/LogBrewCo/observability",
+  "homepage": "https://logbrew.co",
+  "license": "MIT",
+  "platforms": [
+    "macOS",
+    "Linux",
+    "Windows"
+  ],
+  "tags": [
+    "logbrew",
+    "error-tracking",
+    "debugging",
+    "observability",
+    "mcp",
+    "logs",
+    "tracing"
+  ],
+  "triggers": [
+    "debug production error",
+    "stack trace",
+    "500 error after deploy",
+    "logbrew",
+    "why did production break"
+  ]
+}
