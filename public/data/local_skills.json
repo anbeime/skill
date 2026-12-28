@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "total_skills": 106,
+    "total_skills": 107,
     "core_skills": 26,
     "sub_skills": 30,
     "system_builtin": 6,
-    "last_updated": "2026-12-27",
+    "last_updated": "2026-12-28",
     "location": "D:\\tool\\skills",
     "backup_location": "D:\\tool\\skills\\skill压缩文件",
     "backup_coverage": "100%",
@@ -184,7 +184,7 @@
       ]
     },
     "收录开源技能": {
-      "count": 20,
+      "count": 21,
       "skills": [
         "archify",
         "diagram-design",
@@ -205,21 +205,22 @@
         "humanizer",
         "cli-anything",
         "nuwa-skill",
-        "distilly"
+        "distilly",
+        "linkedin-skills"
       ]
     }
   },
   "statistics": {
     "by_api_requirement": {
+      "完全免费": 32,
       "可选API": 20,
-      "必需API": 15,
-      "完全免费": 32
+      "必需API": 15
     },
     "by_usage_frequency": {
       "⭐⭐⭐⭐": 24,
-      "⭐⭐⭐": 21,
+      "⭐⭐⭐⭐⭐": 10,
       "⭐⭐": 12,
-      "⭐⭐⭐⭐⭐": 10
+      "⭐⭐⭐": 21
     }
   },
   "highlights": {
@@ -972,6 +973,23 @@
       "stars": 27214,
       "collected_date": "2026-12-17",
       "source": "B站 BV1CsCDzgEXC 盘点 (2026-12-14) · GitHub API 核实 2026-12-17"
+    },
+    "linkedin-skills": {
+      "title_cn": "LinkedIn Skills（12 项内容运营技能包）",
+      "title_en": "LinkedIn Marketing Skills",
+      "description_cn": "12 项 LinkedIn 内容运营技能，覆盖帖子撰写、评论起草、回复处理、钩子提取、去 AI 味、主页优化、内容排期与受众分析，默认只出草稿，人工确认后才发布。",
+      "description_en": "12 Claude Code and Codex skills for LinkedIn marketing: post writing, comment drafting, reply handler, hook extractor, humanizer, profile optimizer, content planner and analytics.",
+      "author": "Sergey Bulaev",
+      "repo": "https://github.com/sergebulaev/linkedin-skills",
+      "license": "MIT",
+      "tags": [
+        "LinkedIn",
+        "内容运营",
+        "Agent Skills"
+      ],
+      "stars": 8116,
+      "collected_date": "2026-12-28",
+      "source": "GitHub API 实读 690673a8f3a3 · 2026-12-28 日更选题核对"
     }
   },
   "update_log": [
@@ -1065,6 +1083,16 @@
         "收录开源技能分类 11 → 20；metadata.total_skills 97 → 106；新增 9 条 skill_details",
         "每个仓库保留上游 LICENSE 与 .source.json（commit/ref/license/stars 溯源）；已裁剪 .github/ tests/ benchmarks/ evals/ worked/ 与音视频图片等二进制资产",
         "第 6 名 diagram-design 仓内已有 skills/diagram-design/，不重复收录"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "version": "v3.2",
+      "changes": [
+        "新增开源技能 vendoring 至 skills/linkedin-skills/：sergebulaev/linkedin-skills v1.1.33（12 项技能，MIT，GitHub API 实读 690673a8f3a3）",
+        "收录开源技能 20 → 21；metadata.total_skills 106 → 107；新增 1 条 skill_details",
+        "保留上游 LICENSE、SKILL.md 与 .source.json 溯源；裁剪 .github/ tests/ evals/ assets/ 与 .codex-marketplace 重复二进制",
+        "本机已安装为知易 .skill 包并通过 HermesSkillLoader 加载验收"
       ]
     }
   ]
