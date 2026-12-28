@@ -1090,7 +1090,7 @@
       "version": "v3.2",
       "changes": [
         "新增开源技能 vendoring 至 skills/linkedin-skills/：sergebulaev/linkedin-skills v1.1.33（12 项技能，MIT，GitHub API 实读 690673a8f3a3）",
-        "收录开源技能 20 → 21；metadata.total_skills 105 → 107；新增 1 条 skill_details",
+        "收录开源技能 20 → 21；metadata.total_skills 106 → 107；新增 1 条 skill_details",
         "保留上游 LICENSE、SKILL.md 与 .source.json 溯源；裁剪 .github/ tests/ evals/ assets/ 与 .codex-marketplace 重复二进制",
         "本机已安装为知易 .skill 包并通过 HermesSkillLoader 加载验收"
       ]
