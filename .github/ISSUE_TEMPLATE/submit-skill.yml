@@ -39,6 +39,22 @@ body:
         - 其他
     validations:
       required: true
+  - type: input
+    id: license
+    attributes:
+      label: 许可证（SPDX ID）
+      description: >
+        请填写上游仓库的实际许可证，如 MIT、Apache-2.0、BSD-3-Clause。
+        本仓以 CC BY-NC 4.0 随仓分发技能包，需上游允许再分发；
+        若为 CC BY-NC-SA / AGPL / 无明确许可证，请填写 link-only（仅收录链接索引，不随仓分发）。
+      placeholder: MIT / Apache-2.0 / BSD-3-Clause / link-only
+    validations:
+      required: true
+  - type: input
+    id: license_url
+    attributes:
+      label: 上游 LICENSE 文件链接（可选）
+      placeholder: https://github.com/owner/repo/blob/main/LICENSE
   - type: textarea
     id: usage_example
     attributes:
@@ -49,7 +65,7 @@ body:
     attributes:
       label: 确认
       options:
-        - label: 我已确认这个技能是开源/可公开引用的
+        - label: 我已确认所填许可证与上游仓库 LICENSE 一致，且允许随本仓再分发（或选择 link-only 仅收录链接）
           required: true
         - label: 我了解提交后将由维护者审核并可能加入官方列表
           required: true
