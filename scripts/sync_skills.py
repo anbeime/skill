@@ -9,8 +9,17 @@ import re
 import os
 import sys
 from datetime import datetime
+from pathlib import Path
 import urllib.request
 import ssl
+
+# 项目根目录（基于本文件位置解析，保证从任意工作目录调用都读写同一份仓库文件）
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES_PATH = str(ROOT / "SKILL_SOURCES.json")
+README_PATH = str(ROOT / "README.md")
+README_EN_PATH = str(ROOT / "README_EN.md")
+LOCAL_SKILLS_PATH = str(ROOT / "data" / "local_skills.json")
+SEARCH_SKILLS_PATH = str(ROOT / "public" / "data" / "skills.json")
 
 # 上游源配置
 UPSTREAM_SOURCES = {
@@ -126,16 +135,16 @@ def extract_mattpocock_skills(text):
     return repos
 
 def load_existing_sources():
-    if os.path.exists('SKILL_SOURCES.json'):
+    if os.path.exists(SOURCES_PATH):
         try:
-            with open('SKILL_SOURCES.json', 'r', encoding='utf-8') as f:
+            with open(SOURCES_PATH, 'r', encoding='utf-8') as f:
                 return json.load(f)
         except Exception as e:
             print(f"⚠️ 读取现有文件失败: {e}")
     return {"sources": {}, "last_updated": None, "total_count": 0}
 
 def save_sources(sources_data):
-    with open('SKILL_SOURCES.json', 'w', encoding='utf-8') as f:
+    with open(SOURCES_PATH, 'w', encoding='utf-8') as f:
         json.dump(sources_data, f, ensure_ascii=False, indent=2)
     print(f"✅ 已保存 SKILL_SOURCES.json，共 {sources_data['total_count']} 个技能源")
 
@@ -190,7 +199,7 @@ CLAIM_META_PATTERNS = (
 )
 
 
-def guard_readme_claims(path: str = "README.md") -> int:
+def guard_readme_claims(path: str = README_PATH) -> int:
     """防回潮守卫：清掉 README 头部（自动段之前）的上游数量/名称宣称与实现细节自证。
 
     bot 每次同步后调用一次；即便有人手工改回营销文案或整改说明，次日也会被自动清掉。
@@ -258,8 +267,8 @@ def update_readme(sources_data):
     skills_content += f"{MARKER_END}"
 
     existing_content = ""
-    if os.path.exists('README.md'):
-        with open('README.md', 'r', encoding='utf-8') as f:
+    if os.path.exists(README_PATH):
+        with open(README_PATH, 'r', encoding='utf-8') as f:
             existing_content = f.read()
 
     if MARKER_START in existing_content and MARKER_END in existing_content:
@@ -272,7 +281,7 @@ def update_readme(sources_data):
     else:
         new_content = existing_content.rstrip() + "\n\n" + skills_content
 
-    _apply_readme("README.md", skills_content)
+    _apply_readme(README_PATH, skills_content)
     print("✅ 已在 README.md 写入技能列表（自动段）")
 
 def update_readme_en(sources_data):
@@ -304,7 +313,7 @@ def update_readme_en(sources_data):
             content += "- No data yet\n"
         content += "\n"
     content += MARKER_END
-    _apply_readme("README_EN.md", content)
+    _apply_readme(README_EN_PATH, content)
     print("✅ 已在 README_EN.md 写入技能列表（自动段）")
 
 
@@ -322,7 +331,7 @@ STATS_START = "<!-- AUTO-SYNC-STATS-START -->"
 STATS_END = "<!-- AUTO-SYNC-STATS-END -->"
 
 
-def count_local_skills(path: str = "data/local_skills.json") -> int:
+def count_local_skills(path: str = LOCAL_SKILLS_PATH) -> int:
     """本地精选策展技能数（data/local_skills.json）。
 
     口径与 scripts/sync_frontend.py 一致：按 categories 内技能去重计数，
@@ -349,7 +358,7 @@ def count_local_skills(path: str = "data/local_skills.json") -> int:
     return 0
 
 
-def count_search_skills(path: str = "public/data/skills.json") -> int:
+def count_search_skills(path: str = SEARCH_SKILLS_PATH) -> int:
     """前端搜索库技能数（public/data/skills.json），以数组实际长度为准。"""
     try:
         d = json.load(open(path, encoding="utf-8"))
@@ -359,7 +368,7 @@ def count_search_skills(path: str = "public/data/skills.json") -> int:
     return len(skills) if skills else d.get("total", 0)
 
 
-def count_trending_skills(path: str = "public/data/skills.json") -> int:
+def count_trending_skills(path: str = SEARCH_SKILLS_PATH) -> int:
     """热门技能榜单条数（skills.json 中 trending:true 的条目，每日随 GitHub 抓取变化）。"""
     try:
         d = json.load(open(path, encoding="utf-8"))
@@ -369,7 +378,7 @@ def count_trending_skills(path: str = "public/data/skills.json") -> int:
 
 
 def inject_readme_stats(upstream: int, local: int, search: int, trending: int = 0,
-                        path: str = "README.md", lang: str = "zh") -> None:
+                        path: str = README_PATH, lang: str = "zh") -> None:
     """把真实计数注入 README 的 AUTO-SYNC-STATS 标记段（bot 每日自保持准确）。
 
     口径说明：upstream 是自动抓取的「上游索引条目」（含重复/待筛选链接），
@@ -470,10 +479,10 @@ def refresh_all_readme(sources_data) -> None:
         search=count_search_skills(),
         trending=count_trending_skills(),
     )
-    inject_readme_stats(**stats, path="README.md", lang="zh")
-    inject_readme_stats(**stats, path="README_EN.md", lang="en")
-    guard_readme_claims("README.md")
-    guard_readme_claims("README_EN.md")
+    inject_readme_stats(**stats, path=README_PATH, lang="zh")
+    inject_readme_stats(**stats, path=README_EN_PATH, lang="en")
+    guard_readme_claims(README_PATH)
+    guard_readme_claims(README_EN_PATH)
 
 
 def rebuild_readme_only() -> None:
