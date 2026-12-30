@@ -494,7 +494,7 @@
         } catch (e) {
             console.error('Load failed:', e);
             document.getElementById('searchInfo').innerHTML =
-                '<span style="color:#ef4444;">Load failed, refresh the page (error: ' + e.message + ')</span>';
+                '<span style="color:#ef4444;">Load failed, refresh the page (error: ' + escapeHtml(e && e.message || e) + ')</span>';
         }
     }
 
@@ -602,7 +602,7 @@
         if (term === '' && currentFilter === 'all') {
             info.innerHTML = '<b>' + totalVisible + '</b> skills visible · showing all by default';
         } else {
-            info.innerHTML = 'Search "<b>' + escapeHtml(term || '*') + '</b>" · Filter "<b>' + currentFilter + '</b>" · <b>' + totalVisible + '</b> matches';
+            info.innerHTML = 'Search "<b>' + escapeHtml(term || '*') + '</b>" · Filter "<b>' + escapeHtml(currentFilter) + '</b>" · <b>' + totalVisible + '</b> matches';
         }
     }
 
@@ -657,7 +657,8 @@
             (s.tags || []).forEach(function (t) {
                 html += '<span class="skill-tag tag-sub">' + escapeHtml(t) + '</span>';
             });
-            if (s.link) html += '<a href="' + escapeAttr(s.link) + '" target="_blank" rel="noopener" class="skill-link">View →</a>';
+            const safeLink = s.link ? safeUrl(s.link) : null;
+            if (safeLink) html += '<a href="' + safeLink + '" target="_blank" rel="noopener noreferrer" class="skill-link">View →</a>';
             html += '</div>';
             if (s.license) {
                 html += '<div class="source-line">License: ' + escapeHtml(s.license) + (s.author ? ' · ' + escapeHtml(s.author) : '') + '</div>';
@@ -682,6 +683,15 @@
             .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
     function escapeAttr(s) { return escapeHtml(s); }
+    // Only allow http(s) links in href, blocking javascript:/data: schemes
+    function safeUrl(value) {
+        try {
+            const url = new URL(String(value == null ? '' : value), location.href);
+            return (url.protocol === 'http:' || url.protocol === 'https:') ? escapeAttr(url.href) : null;
+        } catch (_) {
+            return null;
+        }
+    }
 
     // ====== Dynamic demo images (code-generated SVG previews) ======
     const DEMOS = {
