@@ -351,7 +351,17 @@
             }
         };
         
-        function addMessage(content, type, image = null) {
+        function escapeHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // allowHtml 仅用于受信任的静态 mockResponses 文案；用户输入一律转义
+        function addMessage(content, type, image = null, allowHtml = false) {
             const messageDiv = document.createElement('div');
             messageDiv.className = `message ${type}`;
             
@@ -361,7 +371,8 @@
             
             const contentDiv = document.createElement('div');
             contentDiv.className = 'message-content';
-            contentDiv.innerHTML = content.replace(/\n/g, '<br>');
+            const text = allowHtml ? String(content == null ? '' : content) : escapeHtml(content);
+            contentDiv.innerHTML = text.replace(/\n/g, '<br>');
             
             if (image) {
                 const img = document.createElement('img');
@@ -439,8 +450,8 @@
                 };
             }
             
-            // 添加AI回复
-            addMessage(response.text, 'ai');
+            // 添加AI回复（mockResponses 为受信任的静态文案，含预设链接）
+            addMessage(response.text, 'ai', null, true);
             
             if (response.image) {
                 await new Promise(resolve => setTimeout(resolve, 1500));
