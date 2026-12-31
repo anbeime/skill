@@ -1,0 +1,51 @@
+name: Data Integrity & Python Syntax
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'scripts/**'
+      - '.github/workflows/data-integrity.yml'
+      - 'SKILL_SOURCES.json'
+      - 'data/*.json'
+      - 'public/data/*.json'
+      - 'README.md'
+      - 'README_EN.md'
+  pull_request:
+    paths:
+      - '*.py'
+      - 'scripts/**'
+      - '.github/workflows/data-integrity.yml'
+      - 'SKILL_SOURCES.json'
+      - 'data/*.json'
+      - 'public/data/*.json'
+      - 'README.md'
+      - 'README_EN.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Verify sync artifacts & scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run integrity checks
+        run: python3 scripts/check_integrity.py
