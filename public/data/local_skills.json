@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "total_skills": 107,
+    "total_skills": 108,
     "core_skills": 26,
     "sub_skills": 30,
     "system_builtin": 6,
@@ -184,7 +184,7 @@
       ]
     },
     "收录开源技能": {
-      "count": 21,
+      "count": 22,
       "skills": [
         "archify",
         "diagram-design",
@@ -206,7 +206,8 @@
         "cli-anything",
         "nuwa-skill",
         "distilly",
-        "linkedin-skills"
+        "linkedin-skills",
+        "oxylabs-web-api-mcp"
       ]
     }
   },
@@ -990,6 +991,24 @@
       "stars": 8116,
       "collected_date": "2026-12-28",
       "source": "GitHub API 实读 690673a8f3a3 · 2026-12-28 日更选题核对"
+    },
+    "oxylabs-web-api-mcp": {
+      "title_cn": "Oxylabs Web API MCP",
+      "title_en": "Oxylabs Web API MCP",
+      "description_cn": "官方 Web API MCP 服务，可自托管：联网搜索、把页面抓成 Markdown 或 JSON、调用各站点专用采集器，7 个工具全部只读。",
+      "description_en": "Official self-hostable MCP server for the Oxylabs Web API: search the live web, scrape pages as Markdown or JSON, and run dedicated scrapers. All seven tools are read-only.",
+      "author": "oxylabs",
+      "repo": "https://github.com/oxylabs/web-api-mcp",
+      "license": "MIT",
+      "tags": [
+        "MCP",
+        "联网搜索",
+        "网页抓取",
+        "数据采集"
+      ],
+      "stars": 135,
+      "collected_date": "2026-12-31",
+      "source": "项目维护方提交 (PR) · 2026-12-31"
     }
   },
   "update_log": [
