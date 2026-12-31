@@ -20,6 +20,7 @@ import os
 import json
 import urllib.request
 import urllib.error
+from urllib.parse import urlsplit, urlunsplit
 
 
 class LLMClient:
@@ -51,10 +52,28 @@ class LLMClient:
         self.endpoint_used: str | None = None
 
     # ------------------------------------------------------------------
+    def _models_url(self) -> str:
+        """由主链路端点推导 OpenAI 兼容的 /models 探活地址。
+
+        不应写死 127.0.0.1:8910：云端部署通过 ANTINET_LLM_BASE_URL 覆盖主链路后，
+        探活必须跟随同一主机与端口，否则永远报告不健康。
+        """
+        parts = urlsplit(self.genie_url)
+        path = parts.path.rstrip("/")
+        suffix = "/chat/completions"
+        if path.endswith(suffix):
+            path = path[: -len(suffix)] + "/models"
+        else:
+            path = "/v1/models"
+        return urlunsplit((parts.scheme, parts.netloc, path, "", ""))
+
     def health(self) -> bool:
-        """快速探活 Genie（本地 NPU 服务）。"""
+        """快速探活当前配置的主链路 LLM（本地 Genie 或 ANTINET_LLM_BASE_URL）。"""
+        headers = {}
+        if self.primary_key:
+            headers["Authorization"] = f"Bearer {self.primary_key}"
         try:
-            req = urllib.request.Request("http://127.0.0.1:8910/v1/models", method="GET")
+            req = urllib.request.Request(self._models_url(), headers=headers, method="GET")
             with urllib.request.urlopen(req, timeout=5) as r:
                 return r.status == 200
         except Exception:
