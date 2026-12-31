@@ -408,6 +408,11 @@ def inject_readme_stats(upstream: int, local: int, search: int, trending: int = 
     print(f"✅ {os.path.basename(path)} 统计段已注入：索引 {search:,} / 热门 {trending:,} / 本地 {local:,} / 上游 {upstream:,}")
 
 
+def is_dry_run():
+    """是否处于 dry-run 模式（--dry-run 或 DRY_RUN=true，供 GitHub Actions 使用）。"""
+    return "--dry-run" in sys.argv or os.environ.get("DRY_RUN", "").strip().lower() in ("1", "true", "yes")
+
+
 def main():
     print("🚀 开始同步技能仓库...")
     print(f"⏰ 当前时间: {datetime.now().isoformat()}")
@@ -454,6 +459,11 @@ def main():
     sources_data['last_updated'] = datetime.now().isoformat()
     sources_data['total_count'] = len(merged)
 
+    if is_dry_run():
+        print(f"\n🧪 [dry-run] 未写入任何文件"
+              f"（本次将发现 {len(all_repos)} 个技能仓库，索引条目 {sources_data['total_count']:,} 条）")
+        return
+
     save_sources(sources_data)
     refresh_all_readme(sources_data)
 
@@ -479,6 +489,9 @@ def refresh_all_readme(sources_data) -> None:
 def rebuild_readme_only() -> None:
     """--readme-only：用本地 SKILL_SOURCES.json 重建 README，不抓取上游（用于改模板后立即生效）。"""
     d = load_existing_sources()
+    if is_dry_run():
+        print("🧪 [dry-run] 未写入 README / README_EN（已验证本地索引可加载）")
+        return
     refresh_all_readme(d)
     print("✅ README / README_EN 已按新模板重建（未出网）")
 

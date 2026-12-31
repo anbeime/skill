@@ -26,6 +26,8 @@ public/data/skills.json 的格式（前端 skills.html 搜索用的数据源）�
     python scripts/sync_skills_to_search.py --offline      # 离线：仅用 MANUAL 种子
     python scripts/sync_skills_to_search.py --all           # 全量同步 SKILL_SOURCES
     python scripts/sync_skills_to_search.py --dry-run      # 仅打印，不写盘
+
+也支持 DRY_RUN=true 环境变量（由 GitHub Actions workflow_dispatch 传入）。
 """
 
 import argparse
@@ -352,13 +354,17 @@ def main():
                         help="disable GitHub API, use MANUAL_DESCRIPTIONS seed only")
     args = parser.parse_args()
 
+    dry = args.dry_run or os.environ.get("DRY_RUN", "").strip().lower() in ("1", "true", "yes")
+    if dry:
+        print("[dry-run] 未写入任何文件")
+
     if args.sync_all_mode:
-        sync_all(dry_run=args.dry_run)
+        sync_all(dry_run=dry)
     else:
-        sync_trending(dry_run=args.dry_run, enable_github=not args.offline)
+        sync_trending(dry_run=dry, enable_github=not args.offline)
 
     # A：刷新中英 README 统计段真实计数（搜索库/热门榜单数以本次最新 skills.json 为准）
-    if not args.dry_run:
+    if not dry:
         try:
             src = load_sources()
             _stats = dict(
