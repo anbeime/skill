@@ -162,7 +162,9 @@ Latest commit: `{info["latest_hash"][:7]}`
     # Replace or append
     pattern = r"<!-- clawhub-sync-start -->.*?<!-- clawhub-sync-end -->"
     if re.search(pattern, content, re.DOTALL):
-        content = re.sub(pattern, new_sections.strip(), content, flags=re.DOTALL)
+        replacement = new_sections.strip()
+        # 用可调用替换函数，避免上游 README 片段中的反斜杠被 re.sub 当作转义解析
+        content = re.sub(pattern, lambda _: replacement, content, flags=re.DOTALL)
     else:
         content += "\n" + new_sections
 
