@@ -82,9 +82,26 @@ _ARTIFACT_OUT = {
 }
 
 
+def _select_stages(offices: list[str] | None) -> list[str]:
+    """按阶段名、Worker 名或中文官署名筛选 PIPELINE，并保持主链路顺序。"""
+    if offices is None:
+        return list(PIPELINE)
+    wanted = set(offices)
+    return [
+        stage for stage in PIPELINE
+        if stage in wanted
+        or STAGE_OWNER[stage][0] in wanted   # Worker 名，如 jinyiwei
+        or STAGE_OWNER[stage][1] in wanted   # 中文官署名，如 锦衣卫
+    ]
+
+
 def build_intent_graph(topic: str, offices: list[str] | None = None) -> dict:
-    """把高层意图展开为意图图（节点=阶段，边=前后依赖）。"""
-    stages = PIPELINE if offices is None else [s for s in PIPELINE if s in offices]
+    """把高层意图展开为意图图（节点=阶段，边=前后依赖）。
+
+    ``offices`` 可传阶段名（security-scan）、Worker 名（jinyiwei）或
+    中文官署名（锦衣卫）；为 None 时展开完整 PIPELINE。
+    """
+    stages = _select_stages(offices)
     nodes = []
     for i, stage in enumerate(stages):
         worker, office, skill = STAGE_OWNER[stage]
@@ -127,6 +144,11 @@ def translate_to_agentteams(topic: str, offices: list[str] | None = None) -> dic
     }
 
 
+def _yaml_str(value) -> str:
+    """渲染为合法的 YAML 双引号标量（JSON 字符串是 YAML 1.2 的子集）。"""
+    return json.dumps("" if value is None else str(value), ensure_ascii=False)
+
+
 def render_yaml(plan: dict) -> str:
     """把平台任务计划渲染为人类可读的 YAML（便于审阅/手写提交）。"""
     lines = []
@@ -136,7 +158,7 @@ def render_yaml(plan: dict) -> str:
     lines.append(f"  name: {plan['metadata']['name']}")
     lines.append(f"  team: {plan['metadata']['team']}")
     lines.append("spec:")
-    lines.append(f"  topic: \"{plan['spec']['topic']}\"")
+    lines.append(f"  topic: {_yaml_str(plan['spec']['topic'])}")
     lines.append(f"  entry_manager: {plan['spec']['entry_manager']}")
     lines.append(f"  team_leader: {plan['spec']['team_leader']}")
     lines.append("  tasks:")
@@ -144,11 +166,11 @@ def render_yaml(plan: dict) -> str:
         lines.append(f"    - task_id: {t['task_id']}")
         lines.append(f"      stage: {t['stage']}")
         lines.append(f"      owner_worker: {t['owner_worker']}   # {t['office']}")
-        lines.append(f"      skill: {t['skill'] or '(无)'}")
+        lines.append(f"      skill: {_yaml_str(t['skill'] or '(无)')}")
         lines.append(f"      depends_on: {t['depends_on'] or '[]'}")
-        lines.append(f"      input: {t['input_artifact']}")
-        lines.append(f"      output: {t['output_artifact']}")
-        lines.append(f"      dispatch: \"{t['matrix_dispatch']}\"")
+        lines.append(f"      input: {_yaml_str(t['input_artifact'])}")
+        lines.append(f"      output: {_yaml_str(t['output_artifact'])}")
+        lines.append(f"      dispatch: {_yaml_str(t['matrix_dispatch'])}")
     return "\n".join(lines)
 
 
