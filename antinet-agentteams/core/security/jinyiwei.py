@@ -11,13 +11,49 @@ import os
 import sys
 import json
 import re
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
+from urllib.parse import urlsplit
+_CORE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+if _CORE_DIR not in sys.path:
+    sys.path.insert(0, _CORE_DIR)
 
 from common.card_model import Card
 from common.logger import ProvenanceLogger
 
 
-SECRET_RE = re.compile(r"(api[_-]?key|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16})", re.I)
+# 只匹配「带赋值的疑似凭证」或已知密钥前缀，避免把文档里的 api_key 字段名
+# 本身当作泄露命中（原正则会对 "请填写 api_key" 这类说明文字误报）。
+SECRET_RE = re.compile(
+    r"(?:(?:api[_-]?key|access[_-]?token|secret[_-]?key|password|passwd)"
+    r"\s*[:=]\s*[\"']?[A-Za-z0-9._~+/=-]{12,}"
+    r"|sk-[A-Za-z0-9_-]{20,}"
+    r"|AKIA[0-9A-Z]{16})",
+    re.I,
+)
+
+
+def normalize_host(value: str) -> str:
+    """从 URL / host[:port] 中取出小写 hostname，供黑名单精确比对。"""
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    if "://" not in raw:
+        raw = "//" + raw
+    try:
+        return (urlsplit(raw).hostname or "").lower()
+    except ValueError:
+        return ""
+
+
+def is_blocked_host(value: str, blocked_hosts) -> bool:
+    """仅拦截黑名单域名本身及其子域，避免子串误伤与大小写/协议/端口绕过。"""
+    host = normalize_host(value)
+    if not host:
+        return False
+    for entry in blocked_hosts:
+        blocked = normalize_host(entry)
+        if blocked and (host == blocked or host.endswith("." + blocked)):
+            return True
+    return False
 
 
 class JinYiWeiAgent:
@@ -39,8 +75,8 @@ class JinYiWeiAgent:
         local_cache_hits = 0
         for p in papers:
             host = p.get("host", "")
-            # 1. 侵权源拦截
-            if any(b in host for b in blocked):
+            # 1. 侵权源拦截（按 hostname 精确/子域匹配，不做子串匹配）
+            if is_blocked_host(host, blocked):
                 intercepted.append(p["id"])
                 yellows.append(Card(
                     card_type="yellow", title=f"拦截侵权源 {host}",
