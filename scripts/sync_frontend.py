@@ -115,7 +115,9 @@ def apply_readme(text: str, section: str) -> str:
     # 无标记：替换整个「## 💾 本地技能库」段（到下一个 ## 标题为止），并补上标记
     pat = re.compile(r"## 💾 本地技能库\n.*?(?=\n## )", re.S)
     if pat.search(text):
-        return pat.sub(f"{MARK_START}\n{section}\n{MARK_END}", text, count=1)
+        replacement = f"{MARK_START}\n{section}\n{MARK_END}"
+        # 用可调用替换函数，避免 section 中的反斜杠被 re.sub 当作反向引用/转义解析
+        return pat.sub(lambda _: replacement, text, count=1)
     # 兜底：追加到 AUTO-SYNC-SKILLS 段之后
     return text.replace("<!-- AUTO-SYNC-SKILLS-END -->",
                         f"<!-- AUTO-SYNC-SKILLS-END -->\n\n{MARK_START}\n{section}\n{MARK_END}", 1)
@@ -137,9 +139,6 @@ def main():
     print(f"合并结果: {n_cats} 个分类 / {total} 个技能")
     for cat, c in merged["categories"].items():
         print(f"  - {cat}: {c['count']}")
-    changed_b = set()
-    for cat in merged["categories"]:
-        pass
     print(f"README: {'将更新' if new_readme != readme else '无变化'}"
           f"（{len(new_readme.splitlines())} 行）")
     if dry:
