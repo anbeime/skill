@@ -75,10 +75,19 @@
             const nDetails = Object.keys(ALL_DATA.skill_details || {}).length;
             document.getElementById('subtitle').textContent =
                 `精选策展的中文 Agent 技能 · 最后同步 ${m.last_updated || '—'}`;
-            document.getElementById('stats').innerHTML = `
-                <div class="stat-card"><h3>${total}</h3><p>技能总数</p></div>
-                <div class="stat-card"><h3>${nCats}</h3><p>分类</p></div>
-                <div class="stat-card"><h3>${nDetails}</h3><p>含详细介绍</p></div>`;
+            const stats = document.getElementById('stats');
+            stats.textContent = '';
+            for (const [value, label] of [[total, '技能总数'], [nCats, '分类'], [nDetails, '含详细介绍']]) {
+                const card = document.createElement('div');
+                card.className = 'stat-card';
+                const h3 = document.createElement('h3');
+                h3.textContent = String(value);
+                const p = document.createElement('p');
+                p.textContent = label;
+                card.appendChild(h3);
+                card.appendChild(p);
+                stats.appendChild(card);
+            }
         }
 
         function renderCategoryOptions() {
@@ -130,12 +139,32 @@
             const card = document.createElement('div');
             card.className = 'skill-card';
             card.dataset.category = catName;
+
+            const header = document.createElement('div');
+            header.className = 'skill-header';
+            const title = document.createElement('h3');
+            title.textContent = String(name);
+            if (d && d.title_en) {
+                const titleEn = document.createElement('small');
+                titleEn.style.color = '#6b7280';
+                titleEn.textContent = ` ${d.title_en}`;
+                title.appendChild(titleEn);
+            }
+            header.appendChild(title);
+            card.appendChild(header);
+
+            const cat = document.createElement('p');
+            cat.className = 'category';
+            cat.textContent = String(catName);
+            card.appendChild(cat);
+
             const desc = d ? (d.description_cn || d.description_en || '') : '';
-            const titleEn = d && d.title_en ? ` <small style="color:#6b7280">${d.title_en}</small>` : '';
-            card.innerHTML = `
-                <div class="skill-header"><h3>${name}${titleEn}</h3></div>
-                <p class="category">${catName}</p>
-                ${desc ? `<p class="description">${desc}</p>` : ''}`;
+            if (desc) {
+                const p = document.createElement('p');
+                p.className = 'description';
+                p.textContent = String(desc);
+                card.appendChild(p);
+            }
             return card;
         }
 
