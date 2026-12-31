@@ -10,9 +10,16 @@
 """
 from __future__ import annotations
 import os
+import re
 import json
+import uuid
 import urllib.request
 import urllib.error
+
+
+def _safe_filename(name: str) -> str:
+    """清洗 multipart Content-Disposition 中的文件名，防止引号/CRLF 头部注入。"""
+    return re.sub(r'[\r\n"\\;]', "_", os.path.basename(name or "")) or "upload.pdf"
 
 
 class ZhijiaClient:
@@ -46,7 +53,8 @@ class ZhijiaClient:
                 data=data, headers={"Content-Type": "application/json"}, method="POST",
             )
             with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                return json.loads(r.read().decode("utf-8"))
+                out = json.loads(r.read().decode("utf-8"))
+            return out if isinstance(out, dict) else None
         except Exception:
             return None
 
@@ -67,7 +75,8 @@ class ZhijiaClient:
             if isinstance(out, list):
                 return out
             # 有些版本把结果包在 {"results":[...]}
-            return out.get("results", []) if isinstance(out, dict) else []
+            results = out.get("results", []) if isinstance(out, dict) else []
+            return results if isinstance(results, list) else None
         except Exception:
             return None
 
@@ -76,13 +85,13 @@ class ZhijiaClient:
         """真实 PDF 文本抽取（multipart）。仅当存在真实 PDF 时使用。"""
         if not os.path.exists(pdf_path):
             return None
-        boundary = "----antinetzhijia"
+        boundary = f"----antinetzhijia{uuid.uuid4().hex}"
         try:
             with open(pdf_path, "rb") as f:
                 file_bytes = f.read()
             body = (
                 f"--{boundary}\r\n"
-                f'Content-Disposition: form-data; name="file"; filename="{os.path.basename(pdf_path)}"\r\n'
+                f'Content-Disposition: form-data; name="file"; filename="{_safe_filename(pdf_path)}"\r\n'
                 f"Content-Type: application/pdf\r\n\r\n"
             ).encode("utf-8") + file_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
             req = urllib.request.Request(
