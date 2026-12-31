@@ -102,7 +102,10 @@ def readme_section(data: dict) -> str:
             star = d.get("rating") or ""
             suffix = f" - {desc}" if desc else ""
             prefix = f"{star} " if star else ""
-            lines.append(f"- **{s}** {prefix}{suffix}".rstrip())
+            # 有 repo 地址的条目渲染成链接，没有的保持原样（纯技能名）
+            repo = d.get("repo") or ""
+            label = f"[{s}]({repo})" if repo.startswith("http") else s
+            lines.append(f"- **{label}** {prefix}{suffix}".rstrip())
         lines.append("")
     return "\n".join(lines)
 
