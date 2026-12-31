@@ -4,6 +4,7 @@
 """
 
 import logging
+from urllib.parse import quote
 import requests
 from typing import List, Dict, Optional
 
@@ -45,7 +46,7 @@ class SkillStoreAPI:
             
             # 批量推送
             response = self.session.post(
-                f"{self.api_url}/batch",
+                f"{self.api_url.rstrip('/')}/batch",
                 json={'skills': skills},
                 timeout=REQUEST_TIMEOUT
             )
@@ -72,20 +73,26 @@ class SkillStoreAPI:
         """
         if not self.api_url or self.api_url == "http://localhost:8000/api/skills":
             return False
-        
+
+        skill_id = skill.get('name') if isinstance(skill, dict) else None
+        if not skill_id:
+            self.logger.error("更新技能失败: 缺少 name 字段")
+            return False
+
         try:
-            skill_id = skill.get('name')
+            # 技能名可能含 /、?、#、空格等字符，必须按路径段编码，避免路径注入
+            encoded_name = quote(str(skill_id), safe='')
             response = self.session.put(
-                f"{self.api_url}/{skill_id}",
+                f"{self.api_url.rstrip('/')}/{encoded_name}",
                 json=skill,
                 timeout=REQUEST_TIMEOUT
             )
-            
+
             response.raise_for_status()
             return True
-        
+
         except requests.exceptions.RequestException as e:
-            self.logger.error(f"更新技能 {skill.get('name')} 失败: {e}")
+            self.logger.error(f"更新技能 {skill_id} 失败: {e}")
             return False
     
     def delete_skill(self, skill_name: str) -> bool:
@@ -100,16 +107,21 @@ class SkillStoreAPI:
         """
         if not self.api_url or self.api_url == "http://localhost:8000/api/skills":
             return False
-        
+
+        if not skill_name:
+            self.logger.error("删除技能失败: 名称为空")
+            return False
+
         try:
+            encoded_name = quote(str(skill_name), safe='')
             response = self.session.delete(
-                f"{self.api_url}/{skill_name}",
+                f"{self.api_url.rstrip('/')}/{encoded_name}",
                 timeout=REQUEST_TIMEOUT
             )
-            
+
             response.raise_for_status()
             return True
-        
+
         except requests.exceptions.RequestException as e:
             self.logger.error(f"删除技能 {skill_name} 失败: {e}")
             return False
@@ -135,38 +147,44 @@ class SkillStoreAPI:
                 timeout=REQUEST_TIMEOUT
             )
             response.raise_for_status()
-            remote_skills = response.json().get('skills', [])
-            
+            payload = response.json()
+            if not isinstance(payload, dict) or not isinstance(payload.get('skills', []), list):
+                self.logger.error("远程 API 响应结构异常（期望含 skills 列表的 JSON 对象），跳过同步")
+                return {'synced': False, 'error': 'unexpected response structure'}
+            remote_skills = payload.get('skills', [])
+
+            # 跳过缺 name 或非 dict 的记录，避免 KeyError / TypeError 中断整轮同步
+            valid_local = [s for s in (local_skills or []) if isinstance(s, dict) and s.get('name')]
+            local_by_name = {s['name']: s for s in valid_local}
+            remote_names = {s.get('name') for s in remote_skills
+                            if isinstance(s, dict) and s.get('name')}
+
             # 比较差异
-            local_names = {s['name'] for s in local_skills}
-            remote_names = {s['name'] for s in remote_skills}
-            
+            local_names = set(local_by_name)
             to_add = local_names - remote_names
             to_remove = remote_names - local_names
             to_update = local_names & remote_names
-            
+
             stats = {
                 'added': 0,
                 'updated': 0,
                 'deleted': 0,
                 'failed': 0
             }
-            
-            # 添加新技能
-            for skill in local_skills:
-                if skill['name'] in to_add:
-                    if self.update_skill(skill):
-                        stats['added'] += 1
-                    else:
-                        stats['failed'] += 1
-            
+
+            # 添加新技能（PUT 在服务端不存在时创建）
+            for name in to_add:
+                if self.update_skill(local_by_name[name]):
+                    stats['added'] += 1
+                else:
+                    stats['failed'] += 1
+
             # 更新现有技能
-            for skill in local_skills:
-                if skill['name'] in to_update:
-                    if self.update_skill(skill):
-                        stats['updated'] += 1
-                    else:
-                        stats['failed'] += 1
+            for name in to_update:
+                if self.update_skill(local_by_name[name]):
+                    stats['updated'] += 1
+                else:
+                    stats['failed'] += 1
             
             # 删除已移除的技能
             for name in to_remove:
