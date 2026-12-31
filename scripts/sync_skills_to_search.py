@@ -42,11 +42,13 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sync_skills import (inject_readme_stats, count_local_skills,
                          count_search_skills, count_trending_skills,
-                         guard_readme_claims)
+                         guard_readme_claims, README_PATH, README_EN_PATH)
 
 
-SOURCE_PATH = Path("SKILL_SOURCES.json")
-TARGET_PATH = Path("public/data/skills.json")
+# 项目根目录（与 sync_skills.py / sync_frontend.py 一致，避免依赖当前工作目录）
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE_PATH = ROOT / "SKILL_SOURCES.json"
+TARGET_PATH = ROOT / "public" / "data" / "skills.json"
 
 SOURCE_CATEGORY_HINTS = {
     "voltagent_awesome": "Agent Skill",
@@ -367,11 +369,11 @@ def main():
                 search=count_search_skills(),
                 trending=count_trending_skills(),
             )
-            inject_readme_stats(**_stats, path="README.md", lang="zh")
-            inject_readme_stats(**_stats, path="README_EN.md", lang="en")
+            inject_readme_stats(**_stats, path=README_PATH, lang="zh")
+            inject_readme_stats(**_stats, path=README_EN_PATH, lang="en")
             # 清理头部违规宣称
-            guard_readme_claims("README.md")
-            guard_readme_claims("README_EN.md")
+            guard_readme_claims(README_PATH)
+            guard_readme_claims(README_EN_PATH)
         except Exception as e:
             print("[WARN] inject_readme_stats failed: %s" % e)
 
