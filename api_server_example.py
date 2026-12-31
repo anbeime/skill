@@ -5,24 +5,38 @@ Flask API 服务器示例
 
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+import hmac
 import json
 import os
 from datetime import datetime
 
 app = Flask(__name__)
-CORS(app)  # 允许跨域请求
 
-SKILLS_FILE = 'skills_store.json'
-API_KEY = 'your_secret_api_key_here'  # 生产环境请使用环境变量
+SKILLS_FILE = os.environ.get('SKILL_STORE_FILE', 'skills_store.json')
+# 从环境变量读取密钥；未配置时拒绝所有写操作，而非使用弱默认口令
+API_KEY = os.environ.get('SKILL_STORE_API_KEY', '').strip()
+
+# 仅在显式配置白名单时启用 CORS，避免对公网任意来源开放写接口
+ALLOWED_ORIGINS = [o.strip() for o in os.environ.get('SKILL_STORE_ALLOWED_ORIGINS', '').split(',') if o.strip()]
+if ALLOWED_ORIGINS:
+    CORS(app, origins=ALLOWED_ORIGINS)
 
 
 def verify_api_key():
-    """验证 API Key"""
+    """使用恒定时间比较验证 API Key"""
+    if not API_KEY:
+        return False
     auth_header = request.headers.get('Authorization', '')
     if not auth_header.startswith('Bearer '):
         return False
-    token = auth_header[7:]
-    return token == API_KEY
+    token = auth_header[7:].strip()
+    return hmac.compare_digest(token, API_KEY)
+
+
+def get_json_body():
+    """安全读取 JSON 对象请求体，失败返回 None"""
+    body = request.get_json(silent=True)
+    return body if isinstance(body, dict) else None
 
 
 def load_skills():
@@ -45,13 +59,16 @@ def get_skills():
     """获取所有技能"""
     data = load_skills()
     
-    # 支持分页
+    # 支持分页，并对参数做边界校验，避免 per_page=0 除零或负数切片
     page = request.args.get('page', 1, type=int)
     per_page = request.args.get('per_page', 50, type=int)
-    
+    if page is None or page < 1 or per_page is None or per_page < 1:
+        return jsonify({'error': 'page and per_page must be positive integers'}), 400
+    per_page = min(per_page, 100)
+
     skills = data['skills']
     total = len(skills)
-    
+
     start = (page - 1) * per_page
     end = start + per_page
     
@@ -70,11 +87,13 @@ def batch_import():
     if not verify_api_key():
         return jsonify({'error': 'Unauthorized'}), 401
     
-    data = request.json
+    data = get_json_body()
+    if data is None:
+        return jsonify({'error': 'Invalid or missing JSON object'}), 400
+
     skills = data.get('skills', [])
-    
-    if not skills:
-        return jsonify({'error': 'No skills provided'}), 400
+    if not isinstance(skills, list) or not skills or not all(isinstance(s, dict) and s.get('name') for s in skills):
+        return jsonify({'error': 'No valid skills provided'}), 400
     
     store = load_skills()
     store['skills'] = skills
@@ -94,9 +113,9 @@ def get_skill(skill_name):
     store = load_skills()
     
     for skill in store['skills']:
-        if skill['name'] == skill_name:
+        if skill.get('name') == skill_name:
             return jsonify(skill)
-    
+
     return jsonify({'error': 'Skill not found'}), 404
 
 
@@ -106,16 +125,19 @@ def update_skill(skill_name):
     if not verify_api_key():
         return jsonify({'error': 'Unauthorized'}), 401
     
-    skill_data = request.json
+    skill_data = get_json_body()
+    if skill_data is None:
+        return jsonify({'error': 'Invalid or missing JSON object'}), 400
+    skill_data['name'] = skill_name
     store = load_skills()
-    
+
     # 查找并更新
     for i, skill in enumerate(store['skills']):
-        if skill['name'] == skill_name:
+        if skill.get('name') == skill_name:
             store['skills'][i] = skill_data
             save_skills(store)
             return jsonify({'success': True, 'updated': True})
-    
+
     # 不存在则添加
     store['skills'].append(skill_data)
     store['total'] = len(store['skills'])
@@ -131,7 +153,7 @@ def delete_skill(skill_name):
     
     store = load_skills()
     original_count = len(store['skills'])
-    store['skills'] = [s for s in store['skills'] if s['name'] != skill_name]
+    store['skills'] = [s for s in store['skills'] if s.get('name') != skill_name]
     
     if len(store['skills']) == original_count:
         return jsonify({'error': 'Skill not found'}), 404
@@ -152,12 +174,12 @@ def search_skills():
     
     # 过滤
     if query:
-        skills = [s for s in skills if 
-                  query in s['name'].lower() or 
-                  query in s['description'].lower()]
-    
+        skills = [s for s in skills if
+                  query in str(s.get('name', '')).lower() or
+                  query in str(s.get('description', '')).lower()]
+
     if category:
-        skills = [s for s in skills if s['category'] == category]
+        skills = [s for s in skills if s.get('category') == category]
     
     return jsonify({
         'skills': skills,
@@ -214,7 +236,7 @@ if __name__ == '__main__':
     print("=" * 60)
     print("技能商店 API 服务器")
     print("=" * 60)
-    print(f"API Key: {API_KEY}")
+    print(f"API Key: {'已配置（来自 SKILL_STORE_API_KEY）' if API_KEY else '未配置（写接口将返回 401）'}")
     print("端点:")
     print("  GET    /api/skills          - 获取技能列表")
     print("  POST   /api/skills/batch    - 批量导入技能")
@@ -228,4 +250,7 @@ if __name__ == '__main__':
     print("=" * 60)
     print()
     
-    app.run(host='0.0.0.0', port=8000, debug=True)
+    host = os.environ.get('SKILL_STORE_HOST', '127.0.0.1')
+    port = int(os.environ.get('SKILL_STORE_PORT', '8000'))
+    debug = os.environ.get('SKILL_STORE_DEBUG', 'false').strip().lower() in ('1', 'true', 'yes')
+    app.run(host=host, port=port, debug=debug)
