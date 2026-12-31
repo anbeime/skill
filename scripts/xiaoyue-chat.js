@@ -56,6 +56,10 @@ const data = JSON.stringify({
   max_tokens: 200
 });
 
+// data.length 是 UTF-16 码元数；中文等字符占 3 个 UTF-8 字节，
+// 直接用它作为 Content-Length 会让请求体被截断（服务端收到不完整 JSON）。
+const payload = Buffer.from(data, 'utf8');
+
 const options = {
   hostname: 'open.bigmodel.cn',
   port: 443,
@@ -63,34 +67,54 @@ const options = {
   method: 'POST',
   headers: {
     'Authorization': `Bearer ${API_KEY}`,
-    'Content-Type': 'application/json',
-    'Content-Length': data.length
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Length': payload.length
   }
 };
 
+function fail(message, detail) {
+  console.error(message);
+  if (detail) {
+    // 只输出有限长度的响应片段，避免把完整错误体（可能含请求回显）刷进日志
+    console.error('响应片段:', String(detail).slice(0, 500));
+  }
+  process.exit(1);
+}
+
 const req = https.request(options, (res) => {
-  let body = '';
-  
+  // 按字节收集再统一按 UTF-8 解码，避免多字节字符被 TCP 分块截断
+  const chunks = [];
+
   res.on('data', (chunk) => {
-    body += chunk;
+    chunks.push(chunk);
   });
-  
+
   res.on('end', () => {
+    const body = Buffer.concat(chunks).toString('utf8');
+    let response;
     try {
-      const response = JSON.parse(body);
-      
-      if (response.error) {
-        console.error('API 错误:', response.error.message || response.error);
-        process.exit(1);
-      }
-      
-      const reply = response.choices[0].message.content;
-      console.log(reply);
+      response = JSON.parse(body);
     } catch (error) {
-      console.error('解析响应失败:', error.message);
-      console.error('响应内容:', body);
-      process.exit(1);
+      fail(`解析响应失败（HTTP ${res.statusCode}）: ${error.message}`, body);
     }
+
+    if (!response || typeof response !== 'object') {
+      fail('API 响应格式异常：不是 JSON 对象', body);
+    }
+    if (response.error) {
+      const msg = (response.error && response.error.message) || response.error;
+      fail(`API 错误: ${msg}`);
+    }
+    if (res.statusCode < 200 || res.statusCode >= 300) {
+      fail(`API 请求失败（HTTP ${res.statusCode}）`, body);
+    }
+
+    const choices = response.choices;
+    const reply = choices && choices[0] && choices[0].message && choices[0].message.content;
+    if (typeof reply !== 'string') {
+      fail('API 响应缺少 choices[0].message.content', body);
+    }
+    console.log(reply);
   });
 });
 
@@ -99,5 +123,5 @@ req.on('error', (error) => {
   process.exit(1);
 });
 
-req.write(data);
+req.write(payload);
 req.end();
