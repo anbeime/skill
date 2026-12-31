@@ -5,6 +5,7 @@
 
 import os
 import json
+import tempfile
 import logging
 from typing import List, Dict, Optional
 from datetime import datetime
@@ -24,44 +25,62 @@ class DataManager:
         os.makedirs(DATA_DIR, exist_ok=True)
         self.logger.info(f"数据目录已准备: {DATA_DIR}")
     
-    def save_skills(self, skills: List[Dict]) -> bool:
-        """保存技能数据到 JSON 文件"""
+    def _atomic_write(self, path: str, write_fn) -> bool:
+        """原子写入：先写同目录临时文件并 fsync，成功后 os.replace 替换目标，避免中途中断截断原文件。"""
+        directory = os.path.dirname(os.path.abspath(path))
+        os.makedirs(directory, exist_ok=True)
+        fd, tmp_path = tempfile.mkstemp(prefix='.tmp-', dir=directory)
         try:
-            with open(SKILLS_JSON_PATH, 'w', encoding='utf-8') as f:
-                json.dump({
-                    'skills': skills,
-                    'total': len(skills),
-                    'updated_at': datetime.now().isoformat()
-                }, f, ensure_ascii=False, indent=2)
-            
-            self.logger.info(f"技能数据已保存到: {SKILLS_JSON_PATH}")
+            with os.fdopen(fd, 'w', encoding='utf-8') as f:
+                write_fn(f)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp_path, path)
             return True
+        finally:
+            if os.path.exists(tmp_path):
+                os.remove(tmp_path)
+
+    def save_skills(self, skills: List[Dict]) -> bool:
+        """原子保存技能数据到 JSON 文件"""
+        try:
+            payload = {
+                'skills': skills,
+                'total': len(skills),
+                'updated_at': datetime.now().isoformat()
+            }
+            if self._atomic_write(SKILLS_JSON_PATH, lambda f: json.dump(payload, f, ensure_ascii=False, indent=2)):
+                self.logger.info(f"技能数据已保存到: {SKILLS_JSON_PATH}")
+                return True
+            return False
         except Exception as e:
             self.logger.error(f"保存技能数据失败: {e}")
             return False
-    
+
     def load_skills(self) -> Optional[List[Dict]]:
         """从 JSON 文件加载技能数据"""
         if not os.path.exists(SKILLS_JSON_PATH):
             self.logger.warning("技能数据文件不存在")
             return None
-        
+
         try:
             with open(SKILLS_JSON_PATH, 'r', encoding='utf-8') as f:
                 data = json.load(f)
-            
-            skills = data.get('skills', [])
+            if not isinstance(data, dict) or not isinstance(data.get('skills'), list):
+                self.logger.error("技能数据格式无效：顶层应为对象且包含 skills 列表")
+                return None
+
+            skills = data['skills']
             self.logger.info(f"已加载 {len(skills)} 个技能")
             return skills
         except Exception as e:
             self.logger.error(f"加载技能数据失败: {e}")
             return None
-    
+
     def save_update_time(self):
-        """保存最后更新时间"""
+        """原子保存最后更新时间"""
         try:
-            with open(LAST_UPDATE_PATH, 'w', encoding='utf-8') as f:
-                f.write(datetime.now().isoformat())
+            self._atomic_write(LAST_UPDATE_PATH, lambda f: f.write(datetime.now().isoformat()))
             self.logger.info("更新时间已记录")
         except Exception as e:
             self.logger.error(f"保存更新时间失败: {e}")
@@ -81,20 +100,20 @@ class DataManager:
     
     def compare_skills(self, old_skills: List[Dict], new_skills: List[Dict]) -> Dict:
         """比较新旧技能数据，返回变更统计"""
-        old_names = {s['name'] for s in old_skills}
-        new_names = {s['name'] for s in new_skills}
-        
+        old_dict = {s['name']: s for s in old_skills if isinstance(s, dict) and s.get('name')}
+        new_dict = {s['name']: s for s in new_skills if isinstance(s, dict) and s.get('name')}
+        old_names = set(old_dict)
+        new_names = set(new_dict)
+
         added = new_names - old_names
         removed = old_names - new_names
-        
-        # 检查描述或链接变更
-        old_dict = {s['name']: s for s in old_skills}
-        new_dict = {s['name']: s for s in new_skills}
-        
+
+        # 检查描述或链接变更（缺字段按空字符串处理，避免 KeyError）
         modified = []
         for name in old_names & new_names:
-            if (old_dict[name]['description'] != new_dict[name]['description'] or
-                old_dict[name]['link'] != new_dict[name]['link']):
+            old_s, new_s = old_dict[name], new_dict[name]
+            if (old_s.get('description') != new_s.get('description') or
+                old_s.get('link') != new_s.get('link')):
                 modified.append(name)
         
         changes = {
