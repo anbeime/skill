@@ -546,7 +546,7 @@
         } catch (e) {
             console.error('加载失败:', e);
             document.getElementById('searchInfo').innerHTML =
-                '<span style="color:#ef4444;">加载失败，请刷新页面（错误：'+e.message+'）</span>';
+                '<span style="color:#ef4444;">加载失败，请刷新页面（错误：'+escapeHtml(e && e.message || e)+'）</span>';
         }
     }
 
@@ -657,7 +657,7 @@
         if (term === '' && currentFilter === 'all') {
             info.innerHTML = '共 <b>' + totalVisible + '</b> 个技能可见 · 默认按"全部"显示';
         } else {
-            info.innerHTML = '搜索 "<b>' + escapeHtml(term || '*') + '</b>" · 筛选 "<b>' + currentFilter + '</b>" · 匹配 <b>' + totalVisible + '</b> 条';
+            info.innerHTML = '搜索 "<b>' + escapeHtml(term || '*') + '</b>" · 筛选 "<b>' + escapeHtml(currentFilter) + '</b>" · 匹配 <b>' + totalVisible + '</b> 条';
         }
     }
 
@@ -713,7 +713,8 @@
             (s.tags || []).forEach(function (t) {
                 html += '<span class="skill-tag tag-sub">' + escapeHtml(t) + '</span>';
             });
-            if (s.link) html += '<a href="' + escapeAttr(s.link) + '" target="_blank" rel="noopener" class="skill-link">查看 →</a>';
+            const safeLink = s.link ? safeUrl(s.link) : null;
+            if (safeLink) html += '<a href="' + safeLink + '" target="_blank" rel="noopener noreferrer" class="skill-link">查看 →</a>';
             html += '</div>';
             if (s.license) {
                 html += '<div class="source-line">许可：' + escapeHtml(s.license) + (s.author ? ' · ' + escapeHtml(s.author) : '') + '</div>';
@@ -738,6 +739,15 @@
             .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
     function escapeAttr(s) { return escapeHtml(s); }
+    // 仅允许 http(s) 链接进入 href，阻断 javascript:/data: 等危险协议
+    function safeUrl(value) {
+        try {
+            const url = new URL(String(value == null ? '' : value), location.href);
+            return (url.protocol === 'http:' || url.protocol === 'https:') ? escapeAttr(url.href) : null;
+        } catch (_) {
+            return null;
+        }
+    }
 
     // ====== 事件 ======
     document.getElementById('searchBox').addEventListener('input',
